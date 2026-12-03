@@ -1,0 +1,1905 @@
+# 리뷰 키워드 한글 뜻 (플레이어 니즈 화면의 한글 보기용)
+# 형식: 영어 키워드<TAB>한글 뜻<TAB>분야(NeedCategory). 분야가 없으면 GAMEPLAY. 복수형은 단수로 묶어서 찾으므로 bug 하나로 bugs도 됨
+# 2026-11-10 태그 220개로 분석해 실제로 나온 키워드를 모아 게임 맥락에 맞게 번역 (draw는 그리기가 아니라 카드 뽑기)
+# 없는 키워드는 화면에 영어 그대로 표시됨
+
+# 게임성, 난이도
+easy	쉬움	DIFFICULTY
+hard	어려움	DIFFICULTY
+difficult	어려움	DIFFICULTY
+difficulty	난이도	DIFFICULTY
+challenge	도전	DIFFICULTY
+challenging	도전적	DIFFICULTY
+impossible	불가능할 만큼 어려움	DIFFICULTY
+frustrating	답답함	DIFFICULTY
+frustration	답답함	DIFFICULTY
+annoying	짜증남	DIFFICULTY
+tedious	지루한 반복	CONTENT
+repetitive	반복적	CONTENT
+grind	노가다	CONTENT
+grinding	노가다	CONTENT
+grindy	노가다가 심함	CONTENT
+slog	지루하게 끌림	CONTENT
+slow	느림	CONTENT
+fast	빠름	CONTENT
+speed	속도	CONTENT
+short	짧음	CONTENT
+learn	배우는 재미	DIFFICULTY
+learning	배우는 과정	DIFFICULTY
+master	숙련	DIFFICULTY
+skill	실력	DIFFICULTY
+skills	스킬	GAMEPLAY
+strategy	전략	GAMEPLAY
+tactical	전술적	GAMEPLAY
+tactics	전술	GAMEPLAY
+depth	깊이	DIFFICULTY
+deep	깊이 있음	DIFFICULTY
+shallow	얕음	DIFFICULTY
+variety	다양성	CONTENT
+unique	독특함	OTHER
+interesting	흥미로움	OTHER
+satisfying	손맛, 만족감	OTHER
+addictive	중독성	OTHER
+relaxing	힐링, 편안함	STORY
+chill	느긋함	STORY
+fun factor	재미	OTHER
+replayability	다시 할 맛	CONTENT
+balance	밸런스	DIFFICULTY
+balancing	밸런스 조정	DIFFICULTY
+meta	메타	DIFFICULTY
+random	무작위	DIFFICULTY
+randomly	무작위로	DIFFICULTY
+rng	운 요소(RNG)	DIFFICULTY
+luck	운	DIFFICULTY
+chance	확률	DIFFICULTY
+lose	패배	DIFFICULTY
+losing	지는 경험	DIFFICULTY
+lost	잃어버림	DIFFICULTY
+win	승리	DIFFICULTY
+victory	승리	DIFFICULTY
+die	죽음	DIFFICULTY
+death	죽음	DIFFICULTY
+dead	죽음	DIFFICULTY
+kill	처치	GAMEPLAY
+killed	처치당함	DIFFICULTY
+survive	생존	GAMEPLAY
+survival	생존	GAMEPLAY
+progress	진행	CONTENT
+progression	성장 구조	CONTENT
+level	레벨	CONTENT
+unlock	해금	CONTENT
+upgrades	업그레이드	CONTENT
+rewards	보상	CONTENT
+achievements	도전 과제	CONTENT
+goal	목표	CONTENT
+loop	게임 루프	CONTENT
+core	핵심 재미	GAMEPLAY
+mechanics	게임 시스템	GAMEPLAY
+system	시스템	GAMEPLAY
+features	기능	CONTENT
+mode	모드	CONTENT
+options	옵션	CONTROLS
+option	옵션	CONTROLS
+choices	선택지	STORY
+choice	선택	STORY
+decisions	결정	STORY
+consequences	선택의 결과	STORY
+routes	분기 루트	STORY
+paths	경로	GAMEPLAY
+path	경로	GAMEPLAY
+endings	엔딩	STORY
+ending	엔딩	STORY
+playthrough	회차 플레이	CONTENT
+linear	일자 진행	CONTENT
+open	열린 구조	CONTENT
+sandbox	샌드박스	CONTENT
+explore	탐험	GAMEPLAY
+backtracking	되돌아가기	CONTENT
+secrets	숨겨진 요소	GAMEPLAY
+secret	숨겨진 요소	GAMEPLAY
+puzzles	퍼즐	GAMEPLAY
+puzzle	퍼즐	GAMEPLAY
+solve	풀기	GAMEPLAY
+solution	해법	GAMEPLAY
+deduction	추리	GAMEPLAY
+detective	탐정	GAMEPLAY
+timing	타이밍	CONTROLS
+precision	정밀 조작	CONTROLS
+qte	QTE(버튼 연타)	CONTROLS
+qtes	QTE(버튼 연타)	CONTROLS
+skip	건너뛰기	CONTROLS
+tutorial	튜토리얼	CONTROLS
+casual	가벼움	DIFFICULTY
+hardcore	하드코어	DIFFICULTY
+impossible to	너무 어려움	DIFFICULTY
+
+# 전투
+combat	전투	GAMEPLAY
+fight	싸움	GAMEPLAY
+fighting	격투	GAMEPLAY
+battle	전투	GAMEPLAY
+battles	전투	GAMEPLAY
+attack	공격	GAMEPLAY
+attacks	공격	GAMEPLAY
+damage	데미지	DIFFICULTY
+hit	타격 판정	DIFFICULTY
+health	체력	DIFFICULTY
+hp	체력(HP)	DIFFICULTY
+dodge	회피	DIFFICULTY
+boss	보스	GAMEPLAY
+bosses	보스	GAMEPLAY
+enemies	적	GAMEPLAY
+enemy	적	GAMEPLAY
+encounter	적 조우	GAMEPLAY
+encounters	적 조우	GAMEPLAY
+weapons	무기	GAMEPLAY
+guns	총기	GAMEPLAY
+gun	총	GAMEPLAY
+rifle	소총	GAMEPLAY
+shoot	사격	GAMEPLAY
+shooting	사격	GAMEPLAY
+shoots	사격	GAMEPLAY
+shot	사격	GAMEPLAY
+shooter	슈팅	GAMEPLAY
+bullet	총알	GAMEPLAY
+ammo	탄약	GAMEPLAY
+melee	근접 전투	GAMEPLAY
+combos	콤보	GAMEPLAY
+abilities	능력	GAMEPLAY
+ability	능력	GAMEPLAY
+powers	능력	GAMEPLAY
+magic	마법	GAMEPLAY
+classes	직업	GAMEPLAY
+class	직업	GAMEPLAY
+stats	능력치	GAMEPLAY
+heroes	영웅	GAMEPLAY
+companions	동료	GAMEPLAY
+party	파티	GAMEPLAY
+army	군대	GAMEPLAY
+troops	병력	GAMEPLAY
+soldiers	병사	GAMEPLAY
+infantry	보병	GAMEPLAY
+archers	궁수	GAMEPLAY
+artillery	포병	GAMEPLAY
+tanks	전차	GAMEPLAY
+vehicles	차량	GAMEPLAY
+fleet	함대	GAMEPLAY
+war	전쟁	GAMEPLAY
+military	군사	GAMEPLAY
+conquest	정복	GAMEPLAY
+territory	영토	GAMEPLAY
+factions	세력	GAMEPLAY
+empire	제국	GAMEPLAY
+horde	몰려오는 적	GAMEPLAY
+zombies	좀비	GAMEPLAY
+twin stick	트윈 스틱	GAMEPLAY
+twin-stick	트윈 스틱	GAMEPLAY
+stealth	잠입	GAMEPLAY
+traps	함정	GAMEPLAY
+spikes	가시 함정	GAMEPLAY
+jump	점프	GAMEPLAY
+climb	오르기	GAMEPLAY
+platformer	플랫포머	GAMEPLAY
+platform	발판	GAMEPLAY
+movement	이동 조작	CONTROLS
+fly	비행	GAMEPLAY
+flying	비행	GAMEPLAY
+flight	비행	GAMEPLAY
+driving	운전	GAMEPLAY
+drive	운전	GAMEPLAY
+driver	운전자	GAMEPLAY
+cars	자동차	GAMEPLAY
+racing	레이싱	GAMEPLAY
+road	도로	GAMEPLAY
+wheel	핸들(레이싱 휠)	GAMEPLAY
+
+# 스토리, 연출
+story	스토리	STORY
+plot	줄거리	STORY
+storytelling	이야기 전달	STORY
+writing	글, 대사 품질	STORY
+writers	작가	STORY
+lore	세계관 설정	STORY
+world	세계	STORY
+setting	배경 설정	STORY
+premise	기본 설정	STORY
+characters	캐릭터	STORY
+character	캐릭터	STORY
+main character	주인공	STORY
+dialogue	대사	STORY
+conversations	대화	STORY
+interactions	상호작용	STORY
+npcs	NPC	STORY
+npc	NPC	STORY
+voice	목소리 연기	GRAPHICS
+cast	성우진	GRAPHICS
+emotional	감동	STORY
+tears	눈물	STORY
+heart	마음	STORY
+memories	추억	STORY
+dream	꿈	STORY
+themes	주제 의식	STORY
+atmosphere	분위기	STORY
+atmospheric	분위기 있음	STORY
+dark	어두운 분위기	STORY
+horror	공포	STORY
+jumpscares	점프 스케어	STORY
+cosmic horror	코즈믹 호러	STORY
+surreal	초현실적	STORY
+edgy	자극적인 연출	STORY
+funny	웃김	STORY
+joke	농담	STORY
+comic	만화	STORY
+spoilers	스포일러	STORY
+chapter	챕터	STORY
+prologue	프롤로그	STORY
+campaign	캠페인	STORY
+missions	미션	GAMEPLAY
+mission	미션	GAMEPLAY
+quests	퀘스트	GAMEPLAY
+scenes	장면	STORY
+cutscenes	컷신	STORY
+sections	구간	GAMEPLAY
+section	구간	GAMEPLAY
+visual novel	비주얼 노벨	STORY
+novel	소설	STORY
+text	텍스트	STORY
+translation	번역	STORY
+english	영어	STORY
+murder	살인 사건	STORY
+crime	범죄	STORY
+romance	로맨스	STORY
+dating sim	연애 시뮬레이션	STORY
+girl	여자 캐릭터	STORY
+women	여성 캐릭터	STORY
+female	여성 캐릭터	STORY
+gay	동성애 요소	STORY
+furry	퍼리(수인 캐릭터)	STORY
+family	가족	STORY
+kids	아이들	OTHER
+boy	소년	STORY
+adult	성인용	STORY
+adults	성인	STORY
+sex	성적 콘텐츠	STORY
+sexual	성적 콘텐츠	STORY
+sex scenes	성적 장면	STORY
+nudity	노출	STORY
+boobs	노출(선정성)	STORY
+violence	폭력성	STORY
+censored	검열됨	STORY
+censorship	검열	STORY
+
+# 그래픽, 사운드
+graphics	그래픽	GRAPHICS
+visuals	그래픽	GRAPHICS
+visual	시각 연출	GRAPHICS
+art	아트	GRAPHICS
+style	스타일	GRAPHICS
+pixel	도트 그래픽	GRAPHICS
+animations	애니메이션	GRAPHICS
+animated	애니메이션	GRAPHICS
+models	모델링	GRAPHICS
+model	모델링	GRAPHICS
+detail	디테일	GRAPHICS
+details	디테일	GRAPHICS
+beautiful	아름다움	GRAPHICS
+lovely	사랑스러움	GRAPHICS
+cute	귀여움	GRAPHICS
+realistic	사실적	GRAPHICS
+environment	환경	GRAPHICS
+camera	카메라	CONTROLS
+images	이미지	GRAPHICS
+light	조명	GRAPHICS
+water	물 표현	GRAPHICS
+music	음악	GRAPHICS
+soundtrack	OST	GRAPHICS
+sound	사운드	GRAPHICS
+audio	오디오	GRAPHICS
+guitar	기타	GRAPHICS
+tracks	곡	GRAPHICS
+bpm	BPM(리듬)	GRAPHICS
+radio	라디오	GRAPHICS
+
+# 소재, 장르
+rpg	RPG	GAMEPLAY
+crpg	CRPG	GAMEPLAY
+arpg	액션 RPG	GAMEPLAY
+mmorpg	MMORPG	GAMEPLAY
+rts	RTS(실시간 전략)	GAMEPLAY
+turn-based	턴제	GAMEPLAY
+turn based	턴제	GAMEPLAY
+turn	턴	GAMEPLAY
+roguelike	로그라이크	GAMEPLAY
+roguelite	로그라이트	GAMEPLAY
+metroidvania	메트로배니아	GAMEPLAY
+looter	루터(파밍)	GAMEPLAY
+loot	전리품	GAMEPLAY
+items	아이템	GAMEPLAY
+inventory	인벤토리	GAMEPLAY
+materials	재료	GAMEPLAY
+crafting	제작	GAMEPLAY
+building	건설	GAMEPLAY
+build	빌드	GAMEPLAY
+base	기지	GAMEPLAY
+city	도시	GAMEPLAY
+city builder	도시 건설	GAMEPLAY
+management	경영	GAMEPLAY
+economy	경제	GAMEPLAY
+factory	공장	GAMEPLAY
+farm	농장	GAMEPLAY
+crops	작물	GAMEPLAY
+animals	동물	GAMEPLAY
+animal	동물	GAMEPLAY
+food	음식	GAMEPLAY
+mining	채광	GAMEPLAY
+wood	나무	GAMEPLAY
+oxygen	산소	GAMEPLAY
+house	집	GAMEPLAY
+home	집	GAMEPLAY
+island	섬	GAMEPLAY
+castle	성	GAMEPLAY
+dungeon	던전	GAMEPLAY
+dungeons	던전	GAMEPLAY
+caves	동굴	GAMEPLAY
+tower	탑	GAMEPLAY
+facility	시설	GAMEPLAY
+museum	박물관	GAMEPLAY
+planet	행성	GAMEPLAY
+space	우주	GAMEPLAY
+galaxy	은하	GAMEPLAY
+sci-fi	SF	GAMEPLAY
+fantasy	판타지	GAMEPLAY
+dragon	드래곤	GAMEPLAY
+pirate	해적	GAMEPLAY
+ship	배	GAMEPLAY
+assassin	암살자	GAMEPLAY
+cop	경찰	GAMEPLAY
+cops	경찰	GAMEPLAY
+history	역사	GAMEPLAY
+modern	현대	GAMEPLAY
+future	미래	GAMEPLAY
+winter	겨울	GAMEPLAY
+night	밤	GAMEPLAY
+adventure	모험	GAMEPLAY
+action	액션	GAMEPLAY
+simulator	시뮬레이터	GAMEPLAY
+sim	시뮬레이션	GAMEPLAY
+sims	시뮬레이션	GAMEPLAY
+card	카드	GAMEPLAY
+deck	덱	GAMEPLAY
+draw	카드 뽑기	GAMEPLAY
+board	보드	GAMEPLAY
+tiles	타일	GAMEPLAY
+pieces	말(기물)	GAMEPLAY
+rules	규칙	GAMEPLAY
+football	축구	GAMEPLAY
+hockey	하키	GAMEPLAY
+sport	스포츠	GAMEPLAY
+career mode	커리어 모드	CONTENT
+season	시즌	GAMEPLAY
+cup	컵 대회	GAMEPLAY
+match	매치	MULTI
+matches	매치	MULTI
+opponent	상대	MULTI
+team	팀	MULTI
+teammates	팀원	MULTI
+clan	클랜	MULTI
+ranks	랭크	MULTI
+leaderboards	순위표	MULTI
+prestige	프레스티지(환생)	GAMEPLAY
+escape	탈출	GAMEPLAY
+hide	숨기	GAMEPLAY
+walking	걷기	GAMEPLAY
+walk	걷기	GAMEPLAY
+walls	벽	GAMEPLAY
+wall	벽	GAMEPLAY
+door	문	GAMEPLAY
+doors	문	GAMEPLAY
+room	방	GAMEPLAY
+area	지역	GAMEPLAY
+areas	지역	GAMEPLAY
+map	지도	GAMEPLAY
+maps	맵	GAMEPLAY
+island life	섬 생활	GAMEPLAY
+
+# 멀티플레이, 커뮤니티
+friends	친구와 함께	MULTI
+together	함께	MULTI
+co-op	협동	MULTI
+multiplayer	멀티플레이	MULTI
+online	온라인	MULTI
+solo	혼자	MULTI
+players	플레이어	MULTI
+player	플레이어	MULTI
+playerbase	플레이어 수	MULTI
+community	커뮤니티	MULTI
+toxic	비매너	MULTI
+cheaters	핵 사용자	MULTI
+cheating	핵	MULTI
+cheat	치트	MULTI
+hackers	해커	MULTI
+hacking	해킹	MULTI
+anti-cheat	안티 치트	DEV
+bots	봇	MULTI
+matchmaking	매칭	MULTI
+lobby	로비	MULTI
+servers	서버	DEV
+server	서버	DEV
+lag	랙	BUGS
+connect	접속	DEV
+join	참가	MULTI
+banned	계정 정지	DEV
+ban	계정 정지	DEV
+users	유저	MULTI
+creators	제작자	MULTI
+modders	모드 제작자	MULTI
+mods	모드	MULTI
+mod	모드	MULTI
+modding	모드 제작	MULTI
+workshop	창작마당	MULTI
+discord	디스코드	MULTI
+
+# 가격, 과금
+price	가격	PRICE
+money	돈, 과금	PRICE
+pay	결제	PRICE
+paid	유료	PRICE
+cost	비용	PRICE
+costs	비용	PRICE
+free	무료	PRICE
+sale	할인	PRICE
+cash	현금	PRICE
+premium	유료 회원(프리미엄)	PRICE
+subscription	구독	PRICE
+currency	게임 내 화폐	PRICE
+cosmetics	치장 아이템	PRICE
+pass	패스	PRICE
+daily	일일 과제	CONTENT
+dlc	DLC	PRICE
+waste	돈 낭비	PRICE
+refund	환불	PRICE
+product	상품	PRICE
+store	상점	PRICE
+key	키(코드)	PRICE
+debit card	체크카드 결제	PRICE
+information billing	결제 정보	PRICE
+packs	팩	PRICE
+
+# 품질, 운영
+release	출시	DEV
+released	출시됨	DEV
+launch	출시	DEV
+early access	앞서 해보기	DEV
+early	초기	DEV
+development	개발	DEV
+abandoned	개발 중단	DEV
+unfinished	미완성	DEV
+finished	완성	DEV
+complete	완성	DEV
+content	콘텐츠	CONTENT
+patch	패치	DEV
+removed	삭제됨	DEV
+remove	삭제	DEV
+adding	추가	DEV
+features removed	기능 삭제	DEV
+support	지원, 운영	DEV
+company	회사	DEV
+service	서비스	DEV
+policy	정책	DEV
+terms	약관	DEV
+eula	이용 약관(EULA)	DEV
+account	계정	DEV
+launcher	런처	DEV
+drm	DRM(복제 방지)	DEV
+denuvo	드누보(복제 방지)	DEV
+spyware	스파이웨어	DEV
+data	데이터	DEV
+profile inferences	개인정보 분석	DEV
+idfa	광고 추적	DEV
+internet	인터넷	DEV
+install	설치	BUGS
+files	파일	BUGS
+storage	저장 공간	BUGS
+save	저장	BUGS
+reset	초기화	BUGS
+bugs	버그	BUGS
+bug	버그	BUGS
+buggy	버그 많음	BUGS
+broken	고장남	BUGS
+crashes	튕김	BUGS
+lag spikes	랙 튐	BUGS
+stuck	진행 불가	BUGS
+unplayable	플레이 불가	BUGS
+performance	최적화	BUGS
+port	이식	BUGS
+pc	PC	OTHER
+console	콘솔	OTHER
+mobile	모바일	OTHER
+linux	리눅스	BUGS
+windows	윈도우	BUGS
+computer	컴퓨터	BUGS
+controls	조작	CONTROLS
+controller	컨트롤러	CONTROLS
+mouse	마우스	CONTROLS
+button	버튼	CONTROLS
+click	클릭	CONTROLS
+clicking	클릭	CONTROLS
+press	누르기	CONTROLS
+ui	UI	CONTROLS
+menu	메뉴	CONTROLS
+screen	화면	CONTROLS
+window	창	CONTROLS
+settings	설정	CONTROLS
+quality	품질	OTHER
+poor	부실함	OTHER
+poorly	부실하게	OTHER
+mess	엉망	OTHER
+clunky	조작감 나쁨	CONTROLS
+smooth	부드러움	CONTROLS
+weird	이상함	OTHER
+wrong	잘못됨	OTHER
+forced	강제	OTHER
+limited	제한적	CONTENT
+missing	빠짐	OTHER
+physics	물리 엔진	BUGS
+engine	엔진	BUGS
+ai	AI	GAMEPLAY
+tools	도구	OTHER
+software	소프트웨어	OTHER
+app	앱	OTHER
+website	웹사이트	OTHER
+video	영상	OTHER
+clips	클립	OTHER
+film	영화	OTHER
+remaster	리마스터	OTHER
+original	원작	OTHER
+classic	고전 명작	OTHER
+series	시리즈	OTHER
+previous	전작	OTHER
+sequel	후속작	OTHER
+demo	체험판	OTHER
+trial	체험판	OTHER
+masterpiece	명작	OTHER
+epic	대작	OTHER
+favorite	최애	OTHER
+strong	강점	OTHER
+average	평범함	OTHER
+disappointed	실망	OTHER
+expectations	기대	OTHER
+happy	만족	OTHER
+effort	노력	OTHER
+design	디자인	OTHER
+designed	설계	OTHER
+elements	요소	OTHER
+information	정보	OTHER
+data collection	데이터 수집	DEV
+project	프로젝트	OTHER
+production	제작	OTHER
+direction	연출	OTHER
+audience	대상 유저층	OTHER
+women characters	여성 캐릭터	OTHER
+production value	제작 품질	OTHER
+gamertag	게이머태그	DEV
+square	스퀘어	OTHER
+create	만들기	GAMEPLAY
+creator	제작자	GAMEPLAY
+objects	오브젝트	GAMEPLAY
+modules	모듈	GAMEPLAY
+fire	불, 사격	GAMEPLAY
+burn	불태우기	GAMEPLAY
+water physics	물리 효과	GRAPHICS
+heavy	무거움	OTHER
+immersive	몰입감	STORY
+storage space	저장 공간	BUGS
+background	배경	GAMEPLAY
+cry	울음	STORY
+god	신	STORY
+brain	머리 쓰기	GAMEPLAY
+command	지휘	GAMEPLAY
+capital	수도	GAMEPLAY
+rich	풍부함	OTHER
+huge	거대함	OTHER
+fall	떨어짐	OTHER
+grab	잡기	OTHER
+trench	참호	GAMEPLAY
+rocket	로켓	GAMEPLAY
+leviathans	리바이어선	GAMEPLAY
+augmentations	신체 강화	GAMEPLAY
+to-do list	할 일 목록	CONTENT
+chill vibes	느긋한 분위기	STORY
+trainer	트레이너	GAMEPLAY
+vtt	VTT(온라인 TRPG 도구)	OTHER
+goh	GoH	OTHER
+
+# 회사, 다른 작품 (소문자로 많이 쓰여 고유명사 판단을 통과한 것)
+valve	밸브	DEV
+nasa	NASA	OTHER
+paradox	패러독스	DEV
+bethesda	베데스다	DEV
+ubisoft	유비소프트	DEV
+ubisoft connect	유비소프트 커넥트	DEV
+uplay	유플레이	DEV
+rockstar	락스타	DEV
+capcom	캡콤	DEV
+wargaming	워게이밍	DEV
+gaijin	가이진	DEV
+gearbox	기어박스	DEV
+fromsoft	프롬소프트	DEV
+beamdog	빔독	DEV
+cdpr	CD 프로젝트 레드	DEV
+activision	액티비전	DEV
+konami	코나미	DEV
+take-two	테이크투	DEV
+warhorse	워호스	DEV
+scs	SCS 소프트웨어	DEV
+mtg	매직 더 개더링	OTHER
+ddlc	두근두근 문예부(DDLC)	OTHER
+fnaf	FNAF	OTHER
+foxy	폭시(FNAF)	OTHER
+bonnie	보니(FNAF)	OTHER
+batman	배트맨	OTHER
+starcraft	스타크래프트	OTHER
+cyberpunk	사이버펑크	OTHER
+battlefield	배틀필드	OTHER
+rook	룩	OTHER
+digital	디지털판	OTHER
+
+# 추가 (첫 확인에서 빠졌던 것)
+run	한 판(런)	GAMEPLAY
+running	실행, 구동	BUGS
+simple	단순함	DIFFICULTY
+basic	기본적, 빈약함	CONTENT
+constantly	계속, 끊임없이	OTHER
+understand	이해하기	OTHER
+work	작동	BUGS
+access	접근, 이용	OTHER
+souls	소울류	GAMEPLAY
+leave	떠남, 이탈	OTHER
+drop	드롭(아이템)	OTHER
+force	강제	OTHER
+beyond	그 이상	OTHER
+cut	삭제, 컷	OTHER
+fps	FPS	BUGS
+barely	겨우	OTHER
+events	이벤트	OTHER
+feeling	느낌	OTHER
+finish	끝내기	OTHER
+grow	성장	GAMEPLAY
+shit	욕설(혹평)	OTHER
+fuck	욕설(혹평)	OTHER
+fucking	욕설(혹평)	OTHER
+closed	서비스 종료	DEV
+fighter	전투기, 파이터	GAMEPLAY
+fighters	전투기, 파이터	GAMEPLAY
+forces	병력	GAMEPLAY
+harder	더 어려움	DIFFICULTY
+hundreds	수백	OTHER
+manually	수동 조작	CONTROLS
+roster	캐릭터 목록	GAMEPLAY
+tags	태그	GAMEPLAY
+
+# 추가 2 (태그 449개 전체로 다시 확인, 2번 이상 나온 키워드)
+arcade	아케이드	GAMEPLAY
+fail	실패	DIFFICULTY
+sucks	형편없음	OTHER
+vr	VR	OTHER
+beat	클리어	GAMEPLAY
+choose	고르기	OTHER
+crash	튕김	BUGS
+crashing	튕기는 현상	BUGS
+useless	쓸모없음	OTHER
+garbage	쓰레기 수준	OTHER
+trash	쓰레기 수준	OTHER
+working	작동	BUGS
+worked	작동	BUGS
+empty	텅 빔	CONTENT
+error	오류	BUGS
+locked	잠김	GAMEPLAY
+spawn	스폰(등장)	GAMEPLAY
+tier	등급	DIFFICULTY
+exploration	탐험	GAMEPLAY
+exploring	탐험	GAMEPLAY
+score	점수	GAMEPLAY
+sell	판매	PRICE
+selling	판매	PRICE
+youtube	유튜브	OTHER
+dollars	달러(가격)	PRICE
+dollar	달러(가격)	PRICE
+offline	오프라인	DEV
+microtransactions	소액 결제	PRICE
+naval	해전	GAMEPLAY
+pilot	조종사	GAMEPLAY
+stupid	어이없음	OTHER
+tricks	기술(트릭)	GAMEPLAY
+units	유닛	GAMEPLAY
+voice acting	목소리 연기	GRAPHICS
+answer	정답	GAMEPLAY
+beginners	초보자	DIFFICULTY
+book	책	STORY
+captain	함장	GAMEPLAY
+coding	코딩	OTHER
+programming	프로그래밍	OTHER
+complex	복잡함	DIFFICULTY
+cozy	아늑함	STORY
+customers	손님	GAMEPLAY
+hilarious	배꼽 잡게 웃김	STORY
+improved	개선됨	DEV
+improvement	개선	DEV
+paying	결제	PRICE
+paywall	유료 장벽	PRICE
+round	라운드	GAMEPLAY
+shame	아쉬움	OTHER
+simulation	시뮬레이션	GAMEPLAY
+ball	공	GAMEPLAY
+beginning	초반	OTHER
+chess	체스	GAMEPLAY
+chore	숙제 같은 일	CONTENT
+competitive	경쟁전	MULTI
+connection	접속	DEV
+crew	승무원	GAMEPLAY
+custom	커스텀	GAMEPLAY
+customization	커스터마이징	GAMEPLAY
+disappointing	실망스러움	OTHER
+execution	완성도	OTHER
+hell	지옥	OTHER
+human	인간	OTHER
+input	입력	CONTROLS
+interactive	상호작용	GAMEPLAY
+laugh	웃음	STORY
+monsters	몬스터	GAMEPLAY
+narrative	서사	STORY
+reading	읽기	STORY
+report	신고	DEV
+ruin	망침	GAMEPLAY
+ruined	망침	GAMEPLAY
+shop	상점	PRICE
+skins	스킨	PRICE
+training	훈련	GAMEPLAY
+address	주소	GAMEPLAY
+adorable	사랑스러움	GRAPHICS
+air	공중	GAMEPLAY
+alien	외계인	GAMEPLAY
+anime	애니메이션풍	GRAPHICS
+application	프로그램	OTHER
+automation	자동화	GAMEPLAY
+beta	베타	DEV
+birds	새	GAMEPLAY
+blood	피	STORY
+boat	보트	GAMEPLAY
+climbing	등반	GAMEPLAY
+code	코드	OTHER
+cpu	CPU	BUGS
+demon	악마	GAMEPLAY
+demons	악마	GAMEPLAY
+desktop	데스크톱	OTHER
+destruction	파괴	GAMEPLAY
+draft	드래프트	GAMEPLAY
+drawing	그림 그리기	GAMEPLAY
+dwarf	드워프	GAMEPLAY
+eargasm	귀호강	GRAPHICS
+editing	편집	OTHER
+editing software	편집 프로그램	OTHER
+edition	에디션	PRICE
+equipment	장비	GAMEPLAY
+gear	장비	GAMEPLAY
+group	그룹	MULTI
+hack	핵	MULTI
+headset	헤드셋	CONTROLS
+humor	유머	STORY
+in-game	게임 내	GAMEPLAY
+journey	여정	STORY
+keyboard	키보드	CONTROLS
+land	땅	GAMEPLAY
+licenses	라이선스	DEV
+license	라이선스	DEV
+links	링크	GAMEPLAY
+low	낮음	OTHER
+massive	거대함	OTHER
+medieval	중세	GAMEPLAY
+motocross	모토크로스	GAMEPLAY
+mountain	산	GAMEPLAY
+mythology	신화	STORY
+phone	휴대폰	OTHER
+program	프로그램	OTHER
+quick	빠름	OTHER
+relics	유물	GAMEPLAY
+resources	자원	GAMEPLAY
+restart	재시작	BUGS
+ridiculous	터무니없음	OTHER
+rock	록 음악	GRAPHICS
+sad	슬픔	STORY
+sadly	아쉽게도	STORY
+scripting	스크립트	OTHER
+skateboarding	스케이트보드	GAMEPLAY
+skate	스케이트보드	GAMEPLAY
+skiing	스키	GAMEPLAY
+ski	스키	GAMEPLAY
+small	작음	OTHER
+social	소셜	MULTI
+spells	주문	GAMEPLAY
+stutters	끊김	BUGS
+stuttering	끊김	BUGS
+table	테이블	GAMEPLAY
+tower defense	타워 디펜스	GAMEPLAY
+trading	거래	GAMEPLAY
+trade	거래	GAMEPLAY
+unusable	사용 불가	BUGS
+zombie	좀비	GAMEPLAY
+aircraft	항공기	GAMEPLAY
+arena	경기장	GAMEPLAY
+armor	방어구	GAMEPLAY
+artist	아티스트	GRAPHICS
+artwork	아트워크	GRAPHICS
+avoid	피하기	GAMEPLAY
+bet	내기	GAMEPLAY
+biking	자전거	GAMEPLAY
+black	검정	OTHER
+bland	밋밋함	OTHER
+blast	신나게 즐김	GAMEPLAY
+blocks	블록	GAMEPLAY
+bmx	BMX	GAMEPLAY
+bonus	보너스	GAMEPLAY
+boomer shooter	고전풍 FPS	GAMEPLAY
+bowling	볼링	GAMEPLAY
+builder	건설	GAMEPLAY
+cannons	대포	GAMEPLAY
+cartoon	만화풍	GRAPHICS
+cat	고양이	GAMEPLAY
+charming	매력적	GRAPHICS
+checkpoints	체크포인트	DIFFICULTY
+childhood	어린 시절 추억	STORY
+coaster	롤러코스터	GAMEPLAY
+court	코트	GAMEPLAY
+craft	제작	GAMEPLAY
+creating	만들기	GAMEPLAY
+creatures	생물	GAMEPLAY
+creepy	오싹함	STORY
+spooky	으스스함	STORY
+scared	무서움	STORY
+terrifying	매우 무서움	STORY
+darts	다트	GAMEPLAY
+dating	연애	STORY
+defenders	수비수	GAMEPLAY
+defense	방어	GAMEPLAY
+deleted	삭제됨	DEV
+dirt	흙길	GAMEPLAY
+disable	끄기	GAMEPLAY
+djmax	DJMAX	OTHER
+documentary	다큐멘터리	OTHER
+download	다운로드	BUGS
+eat	먹기	GAMEPLAY
+effects	효과	GRAPHICS
+engineering	공학	GAMEPLAY
+evil	악	STORY
+expansion	확장팩	PRICE
+export	내보내기	OTHER
+exporting	내보내기	OTHER
+farmer	농부	GAMEPLAY
+fatshark	팻샤크	DEV
+fielders	야수	GAMEPLAY
+finder	찾기 기능	CONTROLS
+flash	플래시	GAMEPLAY
+fmv	실사 영상(FMV)	GAMEPLAY
+forums	포럼	DEV
+frame	프레임	BUGS
+franchise	프랜차이즈	GAMEPLAY
+freezes	멈춤	BUGS
+freight	화물	GAMEPLAY
+friendly	친절함	OTHER
+function	기능	CONTROLS
+gacha	가챠(뽑기)	PRICE
+gartic phone	가틱 폰	MULTI
+generation	생성	GAMEPLAY
+gif	GIF	OTHER
+golf	골프	GAMEPLAY
+golf ball	골프공	GAMEPLAY
+gpu	GPU	BUGS
+guessing	추측	GAMEPLAY
+harvest	수확	GAMEPLAY
+harvesting	수확	GAMEPLAY
+hints	힌트	GAMEPLAY
+hire	고용	GAMEPLAY
+hotas	비행 조종 장치(HOTAS)	CONTROLS
+hunting	사냥	GAMEPLAY
+impostor	임포스터	MULTI
+incidents	사건	GAMEPLAY
+inconsistent	들쭉날쭉함	GAMEPLAY
+incredible	놀라움	OTHER
+infected	감염자	GAMEPLAY
+jrpg	JRPG	GAMEPLAY
+jumping	점프	GAMEPLAY
+kids teens	아이, 청소년	OTHER
+layers	레이어	GAMEPLAY
+learning curve	익히는 데 걸리는 시간	DIFFICULTY
+leaving	떠남	GAMEPLAY
+level design	레벨 디자인	GAMEPLAY
+living	생활	GAMEPLAY
+locomotives	기관차	GAMEPLAY
+logic	논리	GAMEPLAY
+looter shooter	루터 슈터	GAMEPLAY
+machine	기계	GAMEPLAY
+machines	기계	GAMEPLAY
+mafia	마피아	GAMEPLAY
+meaningful	의미 있음	OTHER
+mediocre	그저 그럼	OTHER
+membership	멤버십	PRICE
+mini golf	미니 골프	GAMEPLAY
+minigames	미니게임	CONTENT
+movies	영화	OTHER
+net	네트	GAMEPLAY
+network	네트워크	DEV
+nfs	니드 포 스피드	OTHER
+ninja	닌자	GAMEPLAY
+nuclear	핵	GAMEPLAY
+objectives	목표	CONTENT
+ocean	바다	GAMEPLAY
+outdated	구식	OTHER
+parkour	파쿠르	GAMEPLAY
+passes	패스	PRICE
+passing	패스	GAMEPLAY
+pdf	PDF	OTHER
+pennies	푼돈	PRICE
+perks	특성	GAMEPLAY
+pet	펫	GAMEPLAY
+pixel art	도트 그래픽	GRAPHICS
+political	정치적	STORY
+pool	포켓볼	GAMEPLAY
+promised	약속	DEV
+puns	말장난	STORY
+rce	원격 코드 실행 보안 문제	DEV
+repeat	반복	CONTENT
+replay	다시 하기	CONTENT
+resolution	해상도	GRAPHICS
+rhythm	리듬	GAMEPLAY
+ride	타기	GAMEPLAY
+riding	타기	GAMEPLAY
+rogue-like	로그라이크	GAMEPLAY
+roles	역할	GAMEPLAY
+roll	굴림(주사위)	DIFFICULTY
+runway	활주로	GAMEPLAY
+sailing	항해	GAMEPLAY
+scenarios	시나리오	GAMEPLAY
+school	학교	GAMEPLAY
+sea	바다	GAMEPLAY
+slash	베기	GAMEPLAY
+snooker	스누커	GAMEPLAY
+snow	눈	GAMEPLAY
+snowboard	스노보드	GAMEPLAY
+snowboarding	스노보드	GAMEPLAY
+soccer	축구	GAMEPLAY
+solar	태양광	GAMEPLAY
+solved	해결됨	GAMEPLAY
+songs	노래	GRAPHICS
+spending	지출	PRICE
+ssx	SSX	OTHER
+stadium	경기장	GAMEPLAY
+stadiums	경기장	GAMEPLAY
+striker	공격수	GAMEPLAY
+submarines	잠수함	GAMEPLAY
+tablet	태블릿	OTHER
+targets	목표물	GAMEPLAY
+terrain	지형	GAMEPLAY
+test	시험	OTHER
+thps	토니 호크 프로 스케이터	OTHER
+timeline	타임라인	GAMEPLAY
+timer	시간 제한	CONTENT
+tour	투어	GAMEPLAY
+tournaments	대회	MULTI
+town	마을	GAMEPLAY
+travel	여행	GAMEPLAY
+treasure	보물	GAMEPLAY
+typing	타자	OTHER
+unique ids	고유 식별자	DEV
+universe	우주	STORY
+updated	업데이트됨	DEV
+vibe	분위기	STORY
+viking	바이킹	GAMEPLAY
+vr video	VR 영상	OTHER
+whips	채찍	GAMEPLAY
+wot	월드 오브 탱크	OTHER
+wuxia	무협	GAMEPLAY
+survivors	생존자	GAMEPLAY
+lucky	운이 좋음	DIFFICULTY
+sequences	연출 구간	STORY
+racer	레이서	GAMEPLAY
+kart	카트	GAMEPLAY
+cash shop	캐시 상점	PRICE
+citizens	시민	GAMEPLAY
+simcity	심시티	OTHER
+gang	갱단	GAMEPLAY
+gta	GTA	OTHER
+minesweeper	지뢰 찾기	OTHER
+rotate	회전	GAMEPLAY
+large	큼	OTHER
+cows	소	GAMEPLAY
+fishing	낚시	GAMEPLAY
+
+# 추가 3 (2026-11-11 경영, 물류 소재 검색에서 빠졌던 것)
+economic	경제적	GAMEPLAY
+demand	수요	GAMEPLAY
+expand	확장	GAMEPLAY
+logistics	물류	GAMEPLAY
+schedule	일정	GAMEPLAY
+docking	도킹(우주선 결합)	GAMEPLAY
+# 2026-11-16 추가: 체크리스트 리뷰를 뺀 뒤 예시 검색어 30개, 게임 페이지 15개에서 영어로만 나오던 키워드 (게임, 지명, 회사 이름은 제외)
+farming	농사	GAMEPLAY
+farming sim	농장 시뮬레이션	GAMEPLAY
+chickens	닭	GAMEPLAY
+generated	자동 생성	GAMEPLAY
+supplies	보급품	GAMEPLAY
+cooking	요리	GAMEPLAY
+cook	요리하기	GAMEPLAY
+dishes	요리 메뉴	GAMEPLAY
+kitchen	주방	GAMEPLAY
+recipes	레시피	GAMEPLAY
+fear	공포감	STORY
+soulslike	소울라이크	GAMEPLAY
+souls-veteran	소울 경험자	DIFFICULTY
+hitboxes	히트박스	CONTROLS
+vns	비주얼 노벨	STORY
+emotions	감정	STORY
+bored	지루함	CONTENT
+sniper	저격	GAMEPLAY
+wolves	늑대	GAMEPLAY
+defence	방어	GAMEPLAY
+unbalanced	밸런스 붕괴	DIFFICULTY
+balanced	밸런스 좋음	DIFFICULTY
+romantic	로맨틱	STORY
+otome	오토메	STORY
+wholesome	훈훈함	STORY
+fetch quests	심부름 퀘스트	CONTENT
+sectors	구역	GAMEPLAY
+alpha	알파 버전	DEV
+obstacles	장애물	GAMEPLAY
+precise	정밀함	CONTROLS
+guests	손님	GAMEPLAY
+catching	잡기	GAMEPLAY
+caught	잡기	GAMEPLAY
+species	종류	GAMEPLAY
+expensive	비쌈	PRICE
+manga	만화	GRAPHICS
+arc	스토리 아크	STORY
+servants	하인	GAMEPLAY
+depression	우울할 때 위로	STORY
+married	결혼	GAMEPLAY
+wonderful	훌륭함	OTHER
+corporate	회사 생활	STORY
+crush	짝사랑	STORY
+calm	차분함	STORY
+addicting	중독성	OTHER
+addiction	중독	OTHER
+helped	도움이 됨	OTHER
+gifts	선물	GAMEPLAY
+russian	러시아어 사용자	MULTI
+mother	어머니	STORY
+child	아이	STORY
+relationships	관계	STORY
+mic	마이크	MULTI
+alone	혼자	MULTI
+troll	트롤	MULTI
+racial slurs	인종 비하 발언	MULTI
+gambling	도박	PRICE
+advertisement	광고 문구	PRICE
+ads	광고	PRICE
+horse armor	말 갑옷 (유료 DLC)	PRICE
+uninstall	삭제	OTHER
+freedom	자유도	GAMEPLAY
+mage	마법사	GAMEPLAY
+trees	나무	GAMEPLAY
+wooden	목재	GAMEPLAY
+bushes	덤불	GAMEPLAY
+stone	돌	GAMEPLAY
+weather	날씨	GAMEPLAY
+biomes	바이옴	GAMEPLAY
+swamp	늪	GAMEPLAY
+beach	해변	GAMEPLAY
+cliff	절벽	GAMEPLAY
+rooftops	지붕	GAMEPLAY
+spider	거미	GAMEPLAY
+hounds	사냥개	GAMEPLAY
+kingdom	왕국	GAMEPLAY
+bench	벤치	GAMEPLAY
+sleep	잠	GAMEPLAY
+naked	알몸	OTHER
+stamina	스태미나	DIFFICULTY
+expert	전문가 모드	DIFFICULTY
+rewarding	보람	DIFFICULTY
+retry	재도전	DIFFICULTY
+dying	죽음	DIFFICULTY
+surviving	생존	GAMEPLAY
+wipe	서버 초기화	DEV
+anniversary	기념 업데이트	DEV
+blueprints	설계도	GAMEPLAY
+fast travel	빠른 이동	CONTROLS
+grappling hook	갈고리	CONTROLS
+parrying	패링	CONTROLS
+boons	축복	GAMEPLAY
+curse	저주	GAMEPLAY
+scrolls	두루마리	GAMEPLAY
+runes	룬	GAMEPLAY
+summoning	소환	GAMEPLAY
+catacombs	카타콤	GAMEPLAY
+ashes	유골 소환	GAMEPLAY
+genius	천재적	OTHER
+rogue-lite	로그라이트	GAMEPLAY
+hand-drawn	손그림	GRAPHICS
+artstyle	아트 스타일	GRAPHICS
+wikis	위키	OTHER
+# 2026-11-23 사전 점검: 태그 467개 검색 + 보유자 상위 게임 1,500개 페이지에서 한글 뜻이 없던 키워드 (다른 게임 이름은 한글 이름, 분야 OTHER)
+mmo	MMO 게임	MULTI
+gunplay	총기 액션	GAMEPLAY
+poe	패스 오브 엑자일(PoE)	OTHER
+battle royale	배틀로얄	GAMEPLAY
+cod	콜 오브 듀티(CoD)	OTHER
+robots	로봇	GAMEPLAY
+fresh	신선함	GAMEPLAY
+pvp	PvP(대인전)	MULTI
+pve	PvE(협동 전투)	MULTI
+remake	리메이크	DEV
+chat	채팅	MULTI
+movie	영화	STORY
+glitches	글리치(버그)	BUGS
+hunt	사냥	GAMEPLAY
+episode	에피소드	STORY
+playstyle	플레이 스타일	GAMEPLAY
+tasks	할 일	CONTENT
+earn	보상 벌기	GAMEPLAY
+scream	비명	STORY
+nostalgia	추억, 향수	STORY
+gold	골드(재화)	GAMEPLAY
+stunning	굉장히 멋짐	GRAPHICS
+language	언어 지원	DEV
+career	커리어 모드	CONTENT
+drifting	드리프트	GAMEPLAY
+daughter	딸(가족과 함께)	OTHER
+monitor	모니터	BUGS
+basketball	농구	GAMEPLAY
+train	기차	GAMEPLAY
+virtual	가상 현실	GAMEPLAY
+questions	질문, 문제	OTHER
+mental	정신 건강	STORY
+clues	단서	GAMEPLAY
+investigation	수사, 조사	GAMEPLAY
+engaging	몰입감 있음	GAMEPLAY
+leader	지도자	GAMEPLAY
+avatar	아바타	GRAPHICS
+beavers	비버	GAMEPLAY
+dictionary	사전	OTHER
+viewers	시청자	MULTI
+scaffolding	비계(공사 발판)	GAMEPLAY
+squad	분대	MULTI
+queue	매칭 대기열	MULTI
+head	머리(헤드샷)	GAMEPLAY
+endgame	엔드게임 콘텐츠	CONTENT
+security	보안	DEV
+generic	흔해 빠짐	GAMEPLAY
+textures	텍스처	GRAPHICS
+age	시대, 세월	OTHER
+handling	차량 조작감	CONTROLS
+indie	인디	OTHER
+league	리그	GAMEPLAY
+safe	안전함	OTHER
+creative	창의적	GAMEPLAY
+realism	사실성	GAMEPLAY
+mystery	미스터리	STORY
+dice	주사위	GAMEPLAY
+villains	악당	STORY
+rats	쥐	GAMEPLAY
+active	활발함(활성 유저)	MULTI
+bank	은행	GAMEPLAY
+died	죽음	DIFFICULTY
+pacing	전개 속도	STORY
+vampire	뱀파이어	STORY
+truck	트럭	GAMEPLAY
+watching	지켜보기, 관전	OTHER
+collection	컬렉션	GAMEPLAY
+business	사업	GAMEPLAY
+colony	정착지(식민지)	GAMEPLAY
+mistake	실수	DIFFICULTY
+cockpit	조종석	GRAPHICS
+throw	던지기	CONTROLS
+lego	레고	OTHER
+stage	스테이지	CONTENT
+warhammer	워해머	OTHER
+street	거리	GAMEPLAY
+local	로컬 멀티(같은 화면)	MULTI
+finding	찾기	GAMEPLAY
+enclosure	사육장	GAMEPLAY
+flight sim	비행 시뮬레이션	GAMEPLAY
+rate	확률, 비율	OTHER
+bikes	자전거, 바이크	GAMEPLAY
+tts	TTS	OTHER
+boost	부스트	GAMEPLAY
+interface	인터페이스	CONTROLS
+sail	항해	GAMEPLAY
+catch	잡기, 포획	GAMEPLAY
+silly	우스꽝스러움	STORY
+incremental	점점 커지는 성장(인크리멘탈)	GAMEPLAY
+ice	얼음	GAMEPLAY
+homm	히어로즈 오브 마이트 앤 매직	OTHER
+furniture	가구	GAMEPLAY
+lewd	야함	STORY
+output	생산량	GAMEPLAY
+totalitarian	전체주의	STORY
+hidden	숨겨진 요소	CONTENT
+rigged	조작됨(불공정)	DIFFICULTY
+dealer	딜러	GAMEPLAY
+workout	운동	GAMEPLAY
+courses	코스	CONTENT
+billiards	당구	GAMEPLAY
+pocket	포켓(당구)	GAMEPLAY
+deckbuilding	덱 빌딩	GAMEPLAY
+deckbuilder	덱 빌딩 게임	GAMEPLAY
+lovers	좋아하는 사람	OTHER
+golfer	골퍼	GAMEPLAY
+ranked	랭크전	MULTI
+cheap	저렴함	PRICE
+hero	영웅	STORY
+month	한 달(월정액)	PRICE
+sword	검	GAMEPLAY
+host	방장(호스트)	MULTI
+playable	플레이 가능한 상태	BUGS
+coop	협동	MULTI
+medic	의무병	GAMEPLAY
+moba	MOBA	MULTI
+solving	문제 풀기	GAMEPLAY
+older	예전 작품	OTHER
+face	얼굴	GRAPHICS
+gog	GOG(판매처)	OTHER
+gadgets	도구, 장비	GAMEPLAY
+walking simulator	걷기 시뮬레이터	GAMEPLAY
+parry	패링	GAMEPLAY
+retro	레트로	GRAPHICS
+shotgun	샷건	GAMEPLAY
+guards	경비병	GAMEPLAY
+wasteland	황무지	STORY
+mutants	돌연변이	STORY
+wow	와우(월드 오브 워크래프트)	OTHER
+scares	공포 연출	STORY
+population	인구	GAMEPLAY
+research	연구	GAMEPLAY
+body	몸, 신체	GAMEPLAY
+costumes	의상	GRAPHICS
+superhero	슈퍼히어로	STORY
+leveling	레벨업	CONTENT
+admins	서버 관리자	DEV
+addition	추가 요소	CONTENT
+dash	대시	CONTROLS
+references	패러디, 오마주	STORY
+malware	악성 코드	DEV
+attachments	총기 부착물	GAMEPLAY
+editor	에디터	CONTENT
+xcom	엑스컴	OTHER
+trust	신뢰	STORY
+scenery	풍경	GRAPHICS
+staff	직원	GAMEPLAY
+club	클럽	GAMEPLAY
+vault	금고	GAMEPLAY
+slots	슬롯	GAMEPLAY
+coh	컴퍼니 오브 히어로즈	OTHER
+nvidia	엔비디아(그래픽카드)	BUGS
+explosions	폭발	GRAPHICS
+giant	거대함	GAMEPLAY
+lightsaber	광선검	GAMEPLAY
+minecraft	마인크래프트	OTHER
+rewind	되감기	GAMEPLAY
+arma	아르마	OTHER
+horse	말	GAMEPLAY
+workers	일꾼	GAMEPLAY
+lap	랩(바퀴)	GAMEPLAY
+clever	기발함	GAMEPLAY
+gen	세대	OTHER
+engineer	엔지니어	GAMEPLAY
+mixed	엇갈린 평가	OTHER
+skulls	해골	GAMEPLAY
+brutal	가혹함	DIFFICULTY
+narrator	내레이터	STORY
+sony	소니	OTHER
+ram	램(메모리)	BUGS
+profit	수익	GAMEPLAY
+fortnite	포트나이트	OTHER
+collect	수집	GAMEPLAY
+actors	배우	STORY
+vote	투표	MULTI
+delete	삭제	OTHER
+transfer	이적	GAMEPLAY
+message	메시지	OTHER
+myteam	마이팀 모드	GAMEPLAY
+itch	itch.io	OTHER
+flow	흐름	GAMEPLAY
+browser	브라우저	OTHER
+supernatural	초자연	STORY
+dodging	회피	GAMEPLAY
+martial arts	무술	GAMEPLAY
+necromorphs	네크로모프	OTHER
+clicker	클리커	GAMEPLAY
+star	별	OTHER
+siege	공성	GAMEPLAY
+marine	해병	STORY
+nazis	나치	STORY
+ledge	난간	CONTROLS
+hentai	헨타이(성인물)	STORY
+popular	인기	OTHER
+dungeon crawler	던전 탐험	GAMEPLAY
+steal	훔치기	GAMEPLAY
+written	글, 대본	STORY
+t-rex	티라노사우루스	GAMEPLAY
+meters	미터	OTHER
+matching	맞추기	GAMEPLAY
+mud	진흙	GAMEPLAY
+steering	핸들 조작	CONTROLS
+innocent	무고한 사람	STORY
+voice chat	음성 채팅	MULTI
+strangers	낯선 사람	MULTI
+breed	품종	GAMEPLAY
+breeding	교배	GAMEPLAY
+myleague	마이리그 모드	GAMEPLAY
+bricks	벽돌	GAMEPLAY
+cure	치료법	GAMEPLAY
+loud	시끄러움	GRAPHICS
+scavenging	뒤져서 줍기(파밍)	GAMEPLAY
+confusing	헷갈림	CONTROLS
+flat	밋밋함	GAMEPLAY
+dangerous	위험함	DIFFICULTY
+moving	이동	CONTROLS
+energy	에너지	GAMEPLAY
+exclusive	독점	DEV
+narration	내레이션	STORY
+surface	지상	GAMEPLAY
+ubi	유비소프트	DEV
+privacy	개인정보	DEV
+menus	메뉴	CONTROLS
+fuel	연료	GAMEPLAY
+diamonds	다이아몬드(재화)	PRICE
+passive	패시브	GAMEPLAY
+storyline	줄거리	STORY
+prisoners	죄수	GAMEPLAY
+bar	술집(바)	GAMEPLAY
+killer	살인마	STORY
+educational	교육적	OTHER
+real-time	실시간	GAMEPLAY
+rig	PC 사양	BUGS
+wingsuit	윙슈트	GAMEPLAY
+galactic	은하	STORY
+swing	스윙	CONTROLS
+moon	달	STORY
+hi-rez	하이레즈(개발사)	DEV
+spotted	발각	GAMEPLAY
+impact	타격감	GAMEPLAY
+passengers	승객	GAMEPLAY
+conspiracy	음모	STORY
+dive	잠수	GAMEPLAY
+fetch	심부름 퀘스트	CONTENT
+lis	라이프 이즈 스트레인지	OTHER
+auto-battler	오토배틀러	GAMEPLAY
+autobattler	오토배틀러	GAMEPLAY
+cowboy	카우보이	STORY
+webcam	웹캠	OTHER
+render	렌더링	GRAPHICS
+scope	조준경	GAMEPLAY
+ancient	고대	STORY
+orks	오크	STORY
+eldar	엘다	STORY
+mini-games	미니게임	CONTENT
+lua	루아(스크립트)	DEV
+cultists	광신도	STORY
+ultimate	궁극기	GAMEPLAY
+size	규모	CONTENT
+mygm	마이GM 모드	GAMEPLAY
+warthunder	워썬더	OTHER
+laser	레이저	GAMEPLAY
+lock	잠금	GAMEPLAY
+noises	소리	GRAPHICS
+weaker	약해짐	DIFFICULTY
+laptop	노트북	BUGS
+ran	실행됨	BUGS
+fullscreen	전체 화면	BUGS
+windowed mode	창 모드	BUGS
+sweat	빡겜러	MULTI
+register	가입	DEV
+shelves	진열대	GAMEPLAY
+employees	직원	GAMEPLAY
+merchant	상인	GAMEPLAY
+hang	멈춤	BUGS
+randomness	무작위성	DIFFICULTY
+mini-golf	미니 골프	GAMEPLAY
+manager	매니저	GAMEPLAY
+phase	단계	CONTENT
+scam	사기	PRICE
+complete edition	컴플리트 에디션	PRICE
+conveyor	컨베이어	GAMEPLAY
+rotation	로테이션	GAMEPLAY
+streaming	스트리밍	OTHER
+stream	방송	OTHER
+professional	전문적	OTHER
+geometry	지형 모양	GRAPHICS
+mature	성인 취향	STORY
+depressed	우울함	STORY
+mini	미니	OTHER
+boardgame	보드게임	GAMEPLAY
+monopoly	모노폴리	GAMEPLAY
+overclocking	오버클럭	BUGS
+psychosis	정신병	STORY
+derby	더비	GAMEPLAY
+addicted	중독됨	GAMEPLAY
+alive	살아 있는 느낌	STORY
+priority	우선순위	GAMEPLAY
+bizarre	기괴함	STORY
+twist	반전	STORY
+solar system	태양계	STORY
+orbit	궤도	GAMEPLAY
+subtitles	자막	CONTROLS
+destroyers	구축함	GAMEPLAY
+plant	식물	GAMEPLAY
+gdp	GDP(경제)	GAMEPLAY
+deeper	더 깊이	CONTENT
+trucking	트럭 운송	GAMEPLAY
+shark	상어	GAMEPLAY
+seamoth	시모스(잠수정)	OTHER
+foreign	외국	OTHER
+american	미국	OTHER
+revolver	리볼버	GAMEPLAY
+society	사회	STORY
+raptors	랩터	GAMEPLAY
+rex	티라노(렉스)	GAMEPLAY
+obs	OBS(녹화)	OTHER
+skaven	스케이븐	STORY
+interest	흥미	CONTENT
+tire	타이어	GAMEPLAY
+whiskey	위스키	OTHER
+rover	탐사차	GAMEPLAY
+pawn	폰(동료)	GAMEPLAY
+screenshot	스크린샷	OTHER
+sabotage	사보타주	GAMEPLAY
+flush	플러시	OTHER
+odds	확률	GAMEPLAY
+myclub	마이클럽 모드	GAMEPLAY
+saga	시리즈(사가)	OTHER
+angle	각도, 시점	CONTROLS
+apartment	아파트	GAMEPLAY
+dcs	DCS(비행 시뮬레이션)	OTHER
+abusive	폭언	MULTI
+decorations	장식	GAMEPLAY
+students	학생	GAMEPLAY
+emergency	응급	GAMEPLAY
+symptoms	증상	GAMEPLAY
+refresh rate	주사율	BUGS
+interior	실내	GRAPHICS
+black screen	검은 화면	BUGS
+synergy	시너지	GAMEPLAY
+resident evil	바이오하자드	OTHER
+prompts	버튼 안내	CONTROLS
+goofy	엉뚱함	STORY
+ring	링	GAMEPLAY
+championship	챔피언십	GAMEPLAY
+quicktime	퀵타임 이벤트	CONTROLS
+bingo	빙고	GAMEPLAY
+alternatives	대안	OTHER
+medical	의료	GAMEPLAY
+qwop	QWOP	OTHER
+slice	자르기	GAMEPLAY
+vert	버트(스케이트)	GAMEPLAY
+roller	롤러	GAMEPLAY
+skribbl	스크리블	OTHER
+study	공부	OTHER
+generals	장군	GAMEPLAY
+media	미디어	OTHER
+skating	스케이팅	GAMEPLAY
+landing	착지, 착륙	CONTROLS
+pitch	경기장(피치)	GAMEPLAY
+delay	지연	BUGS
+algorithm	알고리즘	OTHER
+motherboard	메인보드	BUGS
+monitoring	모니터링	BUGS
+pcbs	PC 빌딩 시뮬레이터	OTHER
+email	이메일	OTHER
+troubleshooting	문제 해결	BUGS
+egs	에픽게임즈 스토어	DEV
+exclusivity	독점	DEV
+index	밸브 인덱스(VR)	OTHER
+pot	판돈	GAMEPLAY
+steep	가파름	DIFFICULTY
+cleaned	청소	GAMEPLAY
+triad	트라이어드	GAMEPLAY
+inn	여관	GAMEPLAY
+router	공유기	BUGS
+latency	지연 시간	BUGS
+connected	연결	BUGS
+edges	가장자리	GRAPHICS
+unlimited	무제한	CONTENT
+cart	카트	GAMEPLAY
+banana	바나나	OTHER
+visitors	방문객	GAMEPLAY
+conservation	보존	GAMEPLAY
+cannibalism	식인	STORY
+drawn	그림체	GRAPHICS
+kernal	커널(안티치트)	DEV
+chao	차오	OTHER
+pinball	핀볼	GAMEPLAY
+runescape	룬스케이프	OTHER
+mecha	메카	STORY
+nuns	수녀	STORY
+minimalistic	미니멀함	GRAPHICS
+efficient	효율적	GAMEPLAY
+battleships	전함	GAMEPLAY
+carriers	항공모함	GAMEPLAY
+tycoon	타이쿤	GAMEPLAY
+depots	차고, 창고	GAMEPLAY
+drawful	드로풀	OTHER
+teach	가르쳐 줌	DIFFICULTY
+fireplace	벽난로	OTHER
+ebf	에픽 배틀 판타지	OTHER
+official servers	공식 서버	MULTI
+debugging	디버깅	DEV
+aimlabs	에임랩	OTHER
+cam	카메라	CONTROLS
+delightful	즐거움	GAMEPLAY
+discoveries	발견	GAMEPLAY
+goalkeeper	골키퍼	GAMEPLAY
+cdda	CDDA	OTHER
+shade	그늘	OTHER
+rear	후방	GAMEPLAY
+turning	회전	CONTROLS
+wpm	타자 속도(WPM)	GAMEPLAY
+puzzler	퍼즐 게임	GAMEPLAY
+deception	속임수	GAMEPLAY
+gamble	도박	PRICE
+zun	ZUN(동방 제작자)	OTHER
+remilia	레밀리아	OTHER
+photography	사진 찍기	GAMEPLAY
+tropes	클리셰	STORY
+u-boat	유보트	GAMEPLAY
+subsim	잠수함 시뮬레이션	GAMEPLAY
+sonar	소나	GAMEPLAY
+folklore	민담	STORY
+reactor	원자로	GAMEPLAY
+layup	레이업	GAMEPLAY
+voiced	음성 연기	GRAPHICS
+freecell	프리셀	GAMEPLAY
+klondike	클론다이크	GAMEPLAY
+stack	쌓기	GAMEPLAY
+lichess	리체스	OTHER
+gauntlet mode	건틀릿 모드	CONTENT
+bodyguard	경호원	GAMEPLAY
+specimen	표본	STORY
+cardboard cutout	판지 인형	STORY
+hallway	복도	STORY
+reversal	반격(리버설)	GAMEPLAY
+wwf	WWF(레슬링)	OTHER
+promotion	레슬링 단체	GAMEPLAY
+grapples	잡기 기술	GAMEPLAY
+csv	CSV	OTHER
+api	API	OTHER
+directx	다이렉트X	BUGS
+enabled	켜짐	BUGS
+disabled	꺼짐	BUGS
+lighthouse	등대	STORY
+atrus	아트러스	OTHER
+blackjack	블랙잭	GAMEPLAY
+alt	Alt 키	CONTROLS
+cornering	코너링	CONTROLS
+fatal	치명적 오류	BUGS
+stock	주식, 재고	GAMEPLAY
+kidney	신장	OTHER
+grip	접지력	CONTROLS
+youtuber	유튜버	OTHER
+peeling	껍질 벗기기	GAMEPLAY
+playback	재생	GRAPHICS
+vr player	VR 플레이어	OTHER
+viewing	감상	OTHER
+codec	코덱	BUGS
+local files	로컬 파일	OTHER
+accent	억양	GRAPHICS
+noise	소음	GRAPHICS
+cyclist	사이클 선수	GAMEPLAY
+trails	트레일	GAMEPLAY
+unforced errors	범실	GAMEPLAY
+volley	발리	GAMEPLAY
+mlb	MLB	OTHER
+pitcher	투수	GAMEPLAY
+innings	이닝	GAMEPLAY
+hitter	타자	GAMEPLAY
+terrain deformation	지형 변형	GAMEPLAY
+shuffle	섞기	GAMEPLAY
+unsolvable	풀 수 없음	DIFFICULTY
+pocketed	포켓에 넣음	GAMEPLAY
+insight	통찰	OTHER
+amped	앰프드	OTHER
+snowboarder	스노보더	GAMEPLAY
+paywalled	유료로 막힘	PRICE
+longboard	롱보드	GAMEPLAY
+skateboard	스케이트보드	GAMEPLAY
+downside	단점	OTHER
+esports	e스포츠	MULTI
+cue	큐	GAMEPLAY
+cleared	클리어	CONTENT
+buckets	버킷	OTHER
+agitation	동요	OTHER
+nhl	NHL	OTHER
+puck	퍽	GAMEPLAY
+goalie	골리	GAMEPLAY
+superstar	슈퍼스타	GAMEPLAY
+flowchart	분기도	STORY
+sprites	스프라이트	GRAPHICS
+wired	유선	CONTROLS
+wireless	무선	CONTROLS
+hdmi	HDMI	BUGS
+ethernet	유선 랜	BUGS
+wifi	와이파이	BUGS
+handle	다루기	CONTROLS
+modem	모뎀	BUGS
+bluetooth controller	블루투스 컨트롤러	CONTROLS
+batsmen	타자(크리켓)	GAMEPLAY
+batsman	타자(크리켓)	GAMEPLAY
+stumps	스텀프	GAMEPLAY
+crease	크리스	GAMEPLAY
+bowl	투구	GAMEPLAY
+batter	타자	GAMEPLAY
+rummy	러미	GAMEPLAY
+scamming	사기	MULTI
+skat	스카트	GAMEPLAY
+vatsim	VATSIM	OTHER
+auctions	경매	GAMEPLAY
+airliner	여객기	GAMEPLAY
+dojo	도장	GAMEPLAY
+idols	아이돌	STORY
+statues	조각상	GAMEPLAY
+ceiling	천장	OTHER
+monk	수도승	GAMEPLAY
+finicky	까다로움	CONTROLS
+sorting	정렬	CONTROLS
+handcart	손수레	GAMEPLAY
+scaffold	비계	GAMEPLAY
+tedium	지루함	CONTENT
+cue ball	큐볼	GAMEPLAY
+inventory management	인벤토리 관리	CONTROLS
+duct tape	덕트 테이프	OTHER
+habitats	서식지	GAMEPLAY
+exhibits	전시물	GAMEPLAY
+penguin	펭귄	GAMEPLAY
+survivor-like	서바이버라이크	GAMEPLAY
+blink	순간이동	GAMEPLAY
+setter	세터	GAMEPLAY
+wing spiker	윙 스파이커	GAMEPLAY
+scary	무서움	STORY
+platforming	플랫폼 액션	GAMEPLAY
+teamwork	팀워크	MULTI
+police	경찰	GAMEPLAY
+open world	오픈 월드	GAMEPLAY
+log	기록(로그)	OTHER
+killing	죽이기	GAMEPLAY
+shut	서버 종료	DEV
+aged	세월이 지남	OTHER
+publisher	퍼블리셔	DEV
+gems	보석(재화)	PRICE
+ping	핑	BUGS
+wife	아내	OTHER
+password	비밀번호	DEV
+chaos	혼돈	GAMEPLAY
+trilogy	3부작	STORY
+kick	강퇴	MULTI
+kicked	강퇴당함	MULTI
+xbox	엑스박스	OTHER
+login	로그인	DEV
+guide	공략	OTHER
+pay-to-win	페이 투 윈	PRICE
+singleplayer	싱글플레이	GAMEPLAY
+greedy	돈 욕심	PRICE
+helicopter	헬리콥터	GAMEPLAY
+race	레이스, 종족	GAMEPLAY
+communication	소통	DEV
+cover	엄폐	GAMEPLAY
+skirmish	자유 대전(스커미시)	CONTENT
+coins	코인(재화)	PRICE
+dayz	데이즈	OTHER
+children	아이들	OTHER
+planes	비행기	GAMEPLAY
+pubg	배틀그라운드	OTHER
+pc port	PC 이식	BUGS
+market	거래소	GAMEPLAY
+guild	길드	MULTI
+cinematic	영화 같은 연출	STORY
+collectibles	수집품	CONTENT
+idle	방치형	GAMEPLAY
+crashed	튕김	BUGS
+bundle	번들	PRICE
+aim	조준	CONTROLS
+chests	상자	GAMEPLAY
+story mode	스토리 모드	STORY
+son	아들	OTHER
+father	아버지	STORY
+personality	개성	STORY
+zone	구역	GAMEPLAY
+remastered	리마스터	DEV
+sega	세가	DEV
+raids	레이드	MULTI
+waves	웨이브	GAMEPLAY
+souls-like	소울라이크	GAMEPLAY
+amd	AMD(그래픽카드)	BUGS
+box	상자	OTHER
+modding community	모드 커뮤니티	MULTI
+country	국가	GAMEPLAY
+greed	돈 욕심	PRICE
+downloading	다운로드	BUGS
+post-apocalyptic	포스트 아포칼립스	STORY
+fast paced	빠른 전개	GAMEPLAY
+warrior	전사	GAMEPLAY
+survival horror	생존 공포	STORY
+bandits	산적	GAMEPLAY
+season pass	시즌 패스	PRICE
+loading	로딩	BUGS
+office	사무실	OTHER
+underrated	저평가됨	OTHER
+respawn	리스폰	GAMEPLAY
+nations	국가	GAMEPLAY
+repair	수리	GAMEPLAY
+half-life	하프라이프	OTHER
+traffic	교통	GAMEPLAY
+tech tree	기술 트리	GAMEPLAY
+grenade	수류탄	GAMEPLAY
+counter	카운터(반격)	GAMEPLAY
+vpn	VPN	BUGS
+bow	활	GAMEPLAY
+scripted	정해진 연출	STORY
+veterans	고인물(베테랑)	MULTI
+definitive edition	디피니티브 에디션	PRICE
+bullet sponges	맷집만 높은 적	DIFFICULTY
+teleport	순간이동	GAMEPLAY
+creativity	창의성	GAMEPLAY
+chase	추격	GAMEPLAY
+player base	유저층	MULTI
+vents	환풍구	GAMEPLAY
+origin	오리진(EA 런처)	DEV
+cve	CVE(보안 취약점)	DEV
+villain	악당	STORY
+dota	도타	OTHER
+trading cards	트레이딩 카드	OTHER
+communicate	소통	MULTI
+diplomacy	외교	GAMEPLAY
+mounts	탈것	GAMEPLAY
+csgo	CS:GO	OTHER
+wiki	위키	OTHER
+black ops	블랙 옵스	OTHER
+dad	아빠	OTHER
+social club	소셜 클럽(락스타 런처)	DEV
+public	공개 서버	MULTI
+activities	활동	CONTENT
+entry	시리즈 작품	OTHER
+goty	올해의 게임(GOTY)	OTHER
+range	사거리	GAMEPLAY
+scrap	고철	GAMEPLAY
+extraction	탈출(익스트랙션)	GAMEPLAY
+capture	점령, 포획	GAMEPLAY
+hunters	사냥꾼	GAMEPLAY
+private	비공개 서버	MULTI
+crates	상자(뽑기)	PRICE
+vanilla	바닐라(모드 없는 원본)	OTHER
+partner	파트너	MULTI
+normal	보통 난이도	DIFFICULTY
+delisted	판매 중단	DEV
+artifacts	유물	GAMEPLAY
+cavalry	기병	GAMEPLAY
+hold	누르기(홀드)	CONTROLS
+king	왕	STORY
+forest	숲	STORY
+moral	도덕적 선택	STORY
+lvl	레벨	CONTENT
+government	정부	STORY
+protagonist	주인공	STORY
+netcode	넷코드	MULTI
+collecting	수집	GAMEPLAY
+assets	에셋	DEV
+view	시점	CONTROLS
+looting	파밍	GAMEPLAY
+reload	재장전	CONTROLS
+traversal	이동, 탐험	CONTROLS
+mercenary	용병	GAMEPLAY
+girlfriend	여자친구	OTHER
+optimization	최적화	BUGS
+invisible walls	투명 벽	CONTROLS
+gfwl	GFWL(윈도우 라이브)	DEV
+weekly	주간	CONTENT
+monetization	과금 구조	PRICE
+specs	사양	BUGS
+scientist	과학자	STORY
+late	후반	CONTENT
+aimbot	에임봇(핵)	MULTI
+pistol	권총	GAMEPLAY
+motion sickness	멀미	GRAPHICS
+knight	기사	GAMEPLAY
+mac	맥	BUGS
+rage	분노	DIFFICULTY
+moderation	운영 관리	DEV
+loadout	장비 구성	GAMEPLAY
+laughing	웃음	STORY
+western	서부극	STORY
+xp	경험치	CONTENT
+torture	고문	STORY
+dmc	데빌 메이 크라이	OTHER
+plasmids	플라스미드	GAMEPLAY
+client	클라이언트	BUGS
+reboot	리부트	DEV
+revive	부활	GAMEPLAY
+exploits	버그 악용	BUGS
+spin	회전	GAMEPLAY
+civilizations	문명	GAMEPLAY
+commander	지휘관	GAMEPLAY
+ranger	레인저	GAMEPLAY
+playtime	플레이 시간	CONTENT
+survival mode	생존 모드	CONTENT
+practice	연습	DIFFICULTY
+rtx	RTX(레이 트레이싱)	GRAPHICS
+gore	고어(잔혹 묘사)	GRAPHICS
+disconnects	접속 끊김	BUGS
+save file	세이브 파일	BUGS
+brother	형제	OTHER
+laggy	렉	BUGS
+dog	개	OTHER
+zeds	좀비	GAMEPLAY
+apocalypse	종말	STORY
+charm	매력	STORY
+osu	오스!	OTHER
+charts	채보	GAMEPLAY
+anticheat	안티치트	MULTI
+region	지역 서버	MULTI
+fifa	피파	OTHER
+risk	위험 부담	GAMEPLAY
+aaa	AAA(대작)	OTHER
+fut	FUT(얼티밋 팀)	PRICE
+stalker	스토커(S.T.A.L.K.E.R.)	OTHER
+accuracy	명중률	GAMEPLAY
+limbs	팔다리	GRAPHICS
+potions	물약	GAMEPLAY
+hardware	하드웨어	BUGS
+punkbuster	펑크버스터(안티치트)	MULTI
+sister	자매	OTHER
+lord	군주	STORY
+shield	방패	GAMEPLAY
+isometric	쿼터뷰	GRAPHICS
+structures	건물	GAMEPLAY
+cried	울었음	STORY
+unfair	불공정함	DIFFICULTY
+science	과학	GAMEPLAY
+katana	카타나	GAMEPLAY
+recoil	반동	CONTROLS
+eyes	눈	GRAPHICS
+cold	추위	GAMEPLAY
+underground	지하	GAMEPLAY
+cringe	오글거림	STORY
+jet	제트기	GAMEPLAY
+manage	관리	GAMEPLAY
+tuning	튜닝	GAMEPLAY
+construction	건설	GAMEPLAY
+flashlight	손전등	GAMEPLAY
+ghost	유령	STORY
+blind	사전 정보 없이(블라인드)	OTHER
+promise	약속	DEV
+overlay	오버레이	BUGS
+trinkets	장신구	GAMEPLAY
+cooldown	쿨타임	GAMEPLAY
+newer	최신 작품	OTHER
+notes	노트(리듬)	GAMEPLAY
+internet connection	인터넷 연결	BUGS
+rpgmaker	RPG 메이커	OTHER
+rpg maker	RPG 메이커	OTHER
+completed	완료	CONTENT
+minions	부하(미니언)	GAMEPLAY
+sweet	기분 좋음	OTHER
+aiming	조준	CONTROLS
+dystopian	디스토피아	STORY
+reveal	반전 공개	STORY
+hardware configuration	하드웨어 구성	BUGS
+caller	전화 건 사람	GAMEPLAY
+font	글꼴	CONTROLS
+picked	선택	OTHER
+benchmarking	벤치마크	BUGS
+solitaire	솔리테어	GAMEPLAY
+nerf	너프(하향)	DIFFICULTY
+wwii	2차 세계대전	STORY
+feedback	피드백	DEV
+source	소스 엔진	DEV
+unacceptable	용납 못 함	OTHER
+crazy	정신없음	OTHER
+exe	실행 파일	BUGS
+goodbye	작별	STORY
+price tag	가격표	PRICE

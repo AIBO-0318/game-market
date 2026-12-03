@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+	블루오션 조합 표와 계산식 설명 (차별화 B) - 분석 리포트(OPP-003), 메인 대시보드(OPP-004) 공통
+	Steam 전체 열은 OPP-005 (SteamShareService가 붙인 값, 아직 못 받았으면 "-")
+	bo: BlueOcean, pairOnly: true면 두 태그를 같은 굵기로 (대시보드), false면 "기준 + 더할 태그" (분석 리포트)
+-->
+<div th:fragment="table(bo, pairOnly)" class="table-wrap">
+	<table class="table">
+		<thead>
+			<tr>
+				<th>#</th><th>조합 <small>(누르면 분석)</small></th><th class="num">게임 수</th>
+				<th class="num">Steam 전체 <small>(상위권 비율)</small></th>
+				<th class="num">보유자 중앙값</th><th class="num">기회 점수</th><th>대표 게임</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="c, st : ${bo.combos}">
+				<td th:text="${st.count}">1</td>
+				<td>
+					<a th:href="@{/search(q=${c.searchQuery})}" title="이 조합으로 시장 분석">
+						<b th:if="${pairOnly}" th:text="${@fmt.tag(c.baseTag)}">태그</b><span th:unless="${pairOnly}" th:text="${@fmt.tag(c.baseTag)}">기준</span>
+						+ <b th:text="${@fmt.tag(c.addTag)}">추가</b>
+					</a>
+					<span class="badge rising" th:if="${c.competitionRising}" title="최근 3년 출시 비중 40% 이상">경쟁 증가</span>
+				</td>
+				<td class="num" th:text="${c.gameCount} + '개'">0</td>
+				<!-- OPP-005: Steam 전체 게임 수와 그중 수집한 상위권 게임 비율 (평균보다 낮으면 주황색) -->
+				<td class="num">
+					<!-- 비율을 낼 수 있을 때만 (Steam 수를 아직 못 받았거나, Steam에 없는 태그거나, Steam이 0개로 준 경우는 "-") -->
+					<th:block th:if="${c.topShare() != null}">
+						<span th:text="${#numbers.formatInteger(c.steamGames, 1, 'COMMA')} + '개'">0</span>
+						<small class="score-detail" th:classappend="${bo.topShareAll() != null and c.topShare() < bo.topShareAll()} ? 'below'"
+							th:text="'상위권 ' + ${c.topGames} + '개, ' + ${#numbers.formatDecimal(c.topShare(), 1, 1)} + '%'">상위권</small>
+					</th:block>
+					<span th:unless="${c.topShare() != null}" title="Steam에서 아직 받지 못했거나 Steam에 없는 태그">-</span>
+				</td>
+				<td class="num" th:text="${@fmt.korean(c.medianOwners)} + '명'">0</td>
+				<td class="num">
+					<b class="score" th:text="${#numbers.formatDecimal(c.opportunityScore, 1, 1)}">0</b>
+					<small class="score-detail" th:text="'수요 ' + ${#numbers.formatDecimal(c.demandPercentile, 1, 0)} + ', 공급 ' + ${#numbers.formatDecimal(c.supplyPercentile, 1, 0)}">수요, 공급</small>
+				</td>
+				<td class="examples">
+					<a th:each="g, gs : ${c.examples}" th:href="@{/games/{id}(id=${g.appId})}" th:text="${g.name} + (${gs.last} ? '' : ',')">게임</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<p th:fragment="note(bo)" class="data-note">
+	기회 점수 = 수요 백분위 - 공급 백분위 (-100 ~ 100).
+	전체 태그 조합 <span th:text="${#numbers.formatInteger(bo.totalPairs, 1, 'COMMA')}">0</span>개와 비교해,
+	수요(보유자 중앙값, 리뷰 수 중앙값의 백분위 평균)는 높고 공급(그 조합의 게임 수 백분위)은 적을수록 높습니다.
+	한 회사 게임이 40% 이상인 조합은 대형 시리즈 몇 편으로 수요가 부풀려지므로 뺐고,
+	최근 3년 출시 비중이 40% 이상이면 "경쟁 증가"로 표시합니다(최근 게임은 보유자가 덜 쌓여 적게 잡히므로 실제보다 덜 표시될 수 있음).
+	단, 게임 수는 수집한 보유자 상위권 게임(약 1만 개) 안에서 두 태그가 함께 주요 태그인 게임만 센 값입니다.
+	Steam 전체는 두 태그가 붙은 Steam 게임 전체 수(스토어 검색, 출시 예정 포함)이고,
+	상위권은 그중 수집한 게임 수(두 태그가 붙어 있기만 해도 셈)와 비율입니다.
+	<th:block th:if="${bo.topShareAll() != null}">Steam 전체 평균은
+		<span th:text="${#numbers.formatInteger(bo.steamGamesAll, 1, 'COMMA')}">0</span>개 중
+		<span th:text="${#numbers.formatInteger(bo.topGamesAll, 1, 'COMMA')}">0</span>개(<span th:text="${#numbers.formatDecimal(bo.topShareAll(), 1, 1)}">0</span>%)입니다.</th:block>
+	비율이 평균보다 낮으면(주황색) 만든 게임은 많지만 성공한 게임은 적은 조합이므로 대표 게임과 함께 확인하세요.
+	(<span th:text="${#temporals.format(bo.calculatedAt, 'MM-dd HH:mm')}">시각</span> 계산)
+</p>
+
+</body>
+</html>

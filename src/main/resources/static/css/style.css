@@ -1,0 +1,1115 @@
+body {
+	margin: 0;
+	font-family: "Malgun Gothic", sans-serif;
+	background: #f4f5f7;
+	color: #222;
+}
+
+/* 상단 메뉴 */
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	background: #1b2838; /* Steam 느낌의 남색 */
+	color: #fff;
+	padding: 14px 24px;
+}
+
+.topbar .brand {
+	color: #fff;
+	font-size: 18px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.topbar nav {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 14px;
+}
+
+.topbar nav a,
+.topbar .link-btn {
+	color: #c7d5e0;
+	text-decoration: none;
+}
+
+.topbar .who {
+	color: #fff;
+}
+
+.inline {
+	display: inline;
+	margin: 0;
+}
+
+.link-btn {
+	background: none;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+}
+
+.topbar .btn-small {
+	background: #66c0f4;
+	color: #1b2838;
+	padding: 5px 12px;
+	border-radius: 4px;
+	font-weight: bold;
+}
+
+/* 로그인/회원가입 폼 */
+main.narrow {
+	max-width: 420px;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+}
+
+.form label {
+	margin: 12px 0 4px;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+.form input {
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 15px;
+}
+
+.form input:focus {
+	outline: 2px solid #66c0f4;
+	border-color: #66c0f4;
+}
+
+.btn {
+	margin-top: 20px;
+	padding: 11px;
+	background: #1b2838;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.btn:hover {
+	background: #2a475e;
+}
+
+.field-error {
+	margin: 4px 0 0;
+	color: #c62828;
+	font-size: 13px;
+}
+
+.notice {
+	padding: 10px 12px;
+	background: #e8f5e9;
+	color: #2e7d32;
+	border-radius: 4px;
+	font-size: 14px;
+}
+
+.notice.warn {
+	background: #fff3e0;
+	color: #e65100;
+}
+
+.sub {
+	margin-top: 16px;
+	font-size: 14px;
+	color: #666;
+	text-align: center;
+}
+
+main {
+	max-width: 960px;
+	margin: 24px auto;
+	padding: 0 16px;
+}
+
+.card {
+	background: #fff;
+	border-radius: 8px;
+	padding: 16px 20px;
+	margin-bottom: 16px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+	margin-top: 0;
+	font-size: 17px;
+}
+
+/* Chart.js는 부모 크기에 맞춰 그려지므로 높이를 고정한 박스로 감쌈 */
+.chart-box {
+	position: relative;
+	height: 300px;
+}
+
+.status li {
+	margin: 6px 0;
+}
+
+.ok {
+	color: #2e7d32;
+}
+
+.warn {
+	color: #c62828;
+}
+
+/* 관리자 - 수집 관리 */
+.stat-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.stat {
+	flex: 1 1 140px;
+	padding: 12px;
+	background: #f4f5f7;
+	border-radius: 6px;
+}
+
+.stat span {
+	display: block;
+	font-size: 13px;
+	color: #666;
+}
+
+.stat b {
+	font-size: 22px;
+}
+
+.collect-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.collect-form {
+	flex: 1 1 300px;
+	display: flex;
+	flex-direction: column;
+	padding: 14px;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+}
+
+.collect-form h3 {
+	margin: 0 0 4px;
+	font-size: 15px;
+}
+
+.collect-form label {
+	font-size: 14px;
+}
+
+.collect-form input {
+	width: 90px;
+	margin-left: 6px;
+	padding: 6px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.collect-form .btn {
+	margin-top: 12px;
+}
+
+.btn:disabled {
+	background: #9aa5b1;
+	cursor: not-allowed;
+}
+
+.sub-left {
+	margin: 4px 0 10px;
+	font-size: 13px;
+	color: #666;
+}
+
+.progress-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	font-size: 14px;
+}
+
+.progress-head .inline {
+	margin-left: auto;
+}
+
+.btn-stop {
+	padding: 6px 14px;
+	background: #c62828;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.btn-stop:disabled {
+	background: #ccc;
+	cursor: not-allowed;
+}
+
+.progress {
+	height: 10px;
+	margin: 10px 0 6px;
+	background: #e0e0e0;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.progress-bar {
+	width: 0;
+	height: 100%;
+	background: #66c0f4;
+	transition: width 0.5s;
+}
+
+.logs {
+	max-height: 280px;
+	overflow: auto;
+	margin: 0;
+	padding: 10px;
+	background: #1b2838;
+	color: #c7d5e0;
+	border-radius: 4px;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+/* 마이 페이지 */
+.topbar a.who {
+	color: #fff;
+}
+
+.topbar a.who:hover {
+	text-decoration: underline;
+}
+
+.info-list {
+	display: grid;
+	grid-template-columns: 90px 1fr;
+	gap: 8px 12px;
+	margin: 0;
+	font-size: 14px;
+}
+
+.info-list dt {
+	color: #666;
+}
+
+.info-list dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.badge {
+	display: inline-block;
+	padding: 2px 8px;
+	background: #e0e0e0;
+	border-radius: 10px;
+	font-size: 12px;
+}
+
+.badge.admin {
+	background: #1b2838;
+	color: #fff;
+}
+
+.two-col {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 0 16px;
+}
+
+.two-col .form .btn {
+	margin-top: 14px;
+}
+
+.count {
+	margin-left: 6px;
+	font-size: 13px;
+	font-weight: normal;
+	color: #666;
+}
+
+.inline-form {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.inline-form input {
+	flex: 1;
+	min-width: 0;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 15px;
+}
+
+.inline-form .btn {
+	margin-top: 0;
+	padding: 10px 18px;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px 6px 5px 12px;
+	background: #e3f2fd;
+	color: #1b2838;
+	border-radius: 16px;
+	font-size: 14px;
+}
+
+.chip-del {
+	width: 22px;
+	height: 22px;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: #555;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.chip-del:hover {
+	background: #c62828;
+	color: #fff;
+}
+
+.empty {
+	color: #888;
+	font-size: 14px;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.table th,
+.table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid #eee;
+	text-align: left;
+}
+
+.table th {
+	background: #f4f5f7;
+	color: #555;
+}
+
+.table .num {
+	text-align: right;
+}
+
+/* 메인 대시보드, 검색 리포트 */
+.hero {
+	padding: 28px 24px;
+	margin-bottom: 16px;
+	background: linear-gradient(135deg, #1b2838, #2a475e);
+	color: #fff;
+	border-radius: 8px;
+}
+
+.hero h1 {
+	margin: 0 0 6px;
+	font-size: 24px;
+}
+
+.hero p {
+	margin: 0 0 16px;
+	color: #c7d5e0;
+	font-size: 14px;
+}
+
+.search-form {
+	display: flex;
+	gap: 8px;
+}
+
+.search-form input {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 16px;
+}
+
+.search-form .btn {
+	margin-top: 0;
+	padding: 12px 22px;
+	background: #66c0f4;
+	color: #1b2838;
+	font-weight: bold;
+}
+
+.search-form .btn:hover {
+	background: #8fd3ff;
+}
+
+.search-form.compact {
+	margin-bottom: 16px;
+}
+
+.example-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 12px;
+	font-size: 13px;
+}
+
+.example-chips span {
+	margin-right: 4px;
+	color: #c7d5e0;
+}
+
+.chip-link {
+	padding: 4px 10px;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	border-radius: 14px;
+	text-decoration: none;
+}
+
+.chip-link:hover {
+	background: rgba(255, 255, 255, 0.25);
+}
+
+.chip-link.mine {
+	background: rgba(102, 192, 244, 0.35);
+}
+
+.stat-row.cards {
+	margin-bottom: 16px;
+}
+
+.stat-row.cards .stat {
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat small {
+	display: block;
+	margin-top: 2px;
+	color: #888;
+	font-size: 12px;
+}
+
+.stat.grade-높음 b {
+	color: #c62828;
+}
+
+.stat.grade-보통 b {
+	color: #e65100;
+}
+
+.stat.grade-낮음 b {
+	color: #2e7d32;
+}
+
+.chart-box.tall {
+	height: 420px;
+}
+
+.report-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.report-head h2 {
+	margin: 0;
+}
+
+.btn-outline {
+	padding: 8px 14px;
+	background: #fff;
+	color: #1b2838;
+	border: 1px solid #1b2838;
+	border-radius: 4px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.btn-outline:hover {
+	background: #1b2838;
+	color: #fff;
+}
+
+.matched {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 14px 0 6px;
+}
+
+.matched .label {
+	margin-right: 4px;
+	color: #666;
+	font-size: 13px;
+}
+
+.summary,
+.tips {
+	margin: 10px 0 0;
+	padding-left: 20px;
+	font-size: 14px;
+	line-height: 1.7;
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+.table td a {
+	color: #1b2838;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.table td a:hover {
+	text-decoration: underline;
+}
+
+/* 게임 표의 이름 칸: 이름 아래 작은 버튼 [리뷰 분석] [Steam 상점] (fragments/game-links.html) */
+.game-cell {
+	min-width: 170px;   /* 버튼 두 개가 한 줄에 들어가게 */
+}
+
+.game-cell .game-name {
+	display: block;
+	font-weight: bold;
+	color: #1b2838;
+}
+
+.game-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 5px;
+}
+
+.table td a.mini-btn {
+	padding: 2px 9px;
+	border: 1px solid #c7d5e0;
+	border-radius: 10px;
+	background: #fff;
+	color: #1b2838;
+	font-size: 12px;
+	font-weight: normal;
+	white-space: nowrap;
+}
+
+.table td a.mini-btn.steam {
+	border-color: #66c0f4;
+	color: #1a6fa3;
+}
+
+.table td a.mini-btn:hover {
+	background: #1b2838;
+	border-color: #1b2838;
+	color: #fff;
+	text-decoration: none;
+}
+
+.sim {
+	font-weight: bold;
+	color: #2a475e;
+}
+
+.tags {
+	min-width: 180px;
+}
+
+.mini-tag {
+	display: inline-block;
+	margin: 1px 3px 1px 0;
+	padding: 1px 6px;
+	background: #f0f2f5;
+	border-radius: 8px;
+	font-size: 12px;
+	color: #555;
+	white-space: nowrap;
+}
+
+.data-note {
+	margin: 8px 0 24px;
+	color: #888;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+/* 차트 아래 짧은 설명 (연도별 차트의 집계 중 안내) */
+.chart-note {
+	margin: 8px 0 0;
+	color: #888;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+	.search-form {
+		flex-direction: column;
+	}
+
+	.hero h1 {
+		font-size: 20px;
+	}
+}
+
+.chip a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.chip a:hover {
+	text-decoration: underline;
+}
+
+.suggest {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	font-size: 14px;
+}
+
+.suggest .btn-outline {
+	padding: 5px 12px;
+	text-decoration: none;
+}
+
+/* 자동 수집 마지막 결과는 문장이라 작게 */
+.stat b.auto-result {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.stat:has(.auto-result) {
+	flex: 4 1 320px;
+}
+
+/* 게임 이름 검색: 기준 게임 정보 */
+.ref-game {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin: 14px 0 0;
+	padding: 10px 14px;
+	background: #eef3f8;
+	border-radius: 6px;
+	font-size: 14px;
+}
+
+.ref-game .label {
+	color: #666;
+	font-size: 13px;
+}
+
+.ref-game a {
+	font-weight: 700;
+	color: #1b2838;
+}
+
+/* 흰 카드 안의 "게임 이름으로 분석하기" 링크 */
+.matched .chip-link {
+	background: #eef3f8;
+	color: #1b2838;
+	border: 1px solid #c5d3e0;
+	font-size: 13px;
+}
+
+.matched .chip-link:hover {
+	background: #dce7f2;
+}
+
+.auto-now {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.auto-now .btn {
+	margin-top: 0;
+	padding: 11px 20px;
+	min-height: 44px;
+}
+
+.auto-now .sub-left {
+	margin: 0;
+}
+
+/* 플레이어 니즈 (REV-003) */
+.needs h3 {
+	margin: 14px 0 8px;
+	font-size: 15px;
+}
+
+.needs h3 small {
+	margin-left: 4px;
+	font-weight: normal;
+	font-size: 12px;
+	color: #888;
+}
+
+.needs-list {
+	margin: 0;
+	padding-left: 22px;
+}
+
+.needs-list li {
+	margin-bottom: 10px;
+	font-size: 14px;
+}
+
+.needs-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.needs-head small,
+.needs-rate {
+	color: #777;
+	font-size: 12px;
+}
+
+.needs-bar {
+	height: 6px;
+	margin: 3px 0 2px;
+	background: #f0f2f5;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.needs-bar span {
+	display: block;
+	height: 100%;
+	border-radius: 3px;
+}
+
+.liked .needs-bar span {
+	background: #4caf50;
+}
+
+.disliked .needs-bar span {
+	background: #e57373;
+}
+
+.liked h3 {
+	color: #2e7d32;
+}
+
+.disliked h3 {
+	color: #c62828;
+}
+
+/* 플레이어 니즈 리뷰 예시 (REV-004) */
+.needs-list details summary {
+	list-style: none;
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+.needs-list details summary::-webkit-details-marker {
+	display: none;
+}
+
+.needs-list details summary:hover b,
+.needs-list details[open] summary b {
+	text-decoration: underline;
+}
+
+.needs-list details summary:focus-visible {
+	outline: 2px solid #66c0f4;
+	outline-offset: 2px;
+}
+
+.needs-examples {
+	margin: 6px 0 4px;
+	padding: 8px 10px;
+	list-style: none;
+	background: #f8f9fb;
+	border-radius: 6px;
+}
+
+.needs-examples li {
+	margin: 0 0 8px;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.needs-examples li:last-child {
+	margin-bottom: 0;
+}
+
+.needs-examples q {
+	color: #333;
+	overflow-wrap: anywhere;
+}
+
+.needs-examples small {
+	display: block;
+	color: #888;
+	font-size: 12px;
+}
+
+.needs-examples .none {
+	color: #888;
+}
+
+.needs mark {
+	padding: 0 2px;
+	background: #fff3b0;
+	border-radius: 2px;
+}
+
+
+
+
+
+
+
+
+
+/* 플레이어 니즈 키워드 한글 / English 전환 */
+.needs-title {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+.needs-title h2 {
+	margin-bottom: 0;
+}
+
+.lang-toggle {
+	display: inline-flex;
+	border: 1px solid #c9d1da;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.lang-toggle button {
+	padding: 5px 12px;
+	border: 0;
+	background: #fff;
+	color: #555;
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.lang-toggle button + button {
+	border-left: 1px solid #c9d1da;
+}
+
+.lang-toggle button[aria-pressed="true"] {
+	background: #1b2838;
+	color: #fff;
+}
+
+.lang-toggle button:focus-visible {
+	outline: 2px solid #66c0f4;
+	outline-offset: -2px;
+}
+
+/* 한글 보기: 한글 뜻을 크게, 영어 원문을 작게 */
+.needs.lang-ko .kw .en:not(.only) {
+	margin-left: 6px;
+	font-weight: normal;
+	font-size: 12px;
+	color: #888;
+}
+
+/* English 보기: 영어만 */
+.needs.lang-en .kw .ko {
+	display: none;
+}
+
+/* 플레이어 니즈 한눈에 보기: 한 줄 요약, 분야별 요약 (교수님 피드백 2026-11-11) */
+.needs-summary {
+	margin: 10px 0 4px;
+	padding: 12px 14px;
+	background: #f8f9fb;
+	border-radius: 8px;
+}
+
+.needs-oneline {
+	margin: 0 0 4px;
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.needs-oneline .good {
+	color: #2e7d32;
+}
+
+.needs-oneline .bad {
+	color: #c62828;
+}
+
+.cat-col h3 {
+	margin: 12px 0 8px;
+	font-size: 14px;
+}
+
+.cat-col h3 small {
+	margin-left: 4px;
+	font-weight: normal;
+	font-size: 12px;
+	color: #777;
+}
+
+.cat-col.liked h3 {
+	color: #2e7d32;
+}
+
+.cat-col.disliked h3 {
+	color: #c62828;
+}
+
+.cat-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cat-list li {
+	margin-bottom: 10px;
+	font-size: 14px;
+}
+
+.cat-col.liked .needs-bar span {
+	background: #4caf50;
+}
+
+.cat-col.disliked .needs-bar span {
+	background: #e57373;
+}
+
+.needs-sub {
+	margin: 16px 0 0;
+	font-size: 15px;
+	color: #333;
+}
+
+/* 게임 페이지 (/games/{appId}) */
+.game-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.game-links a {
+	display: inline-block;
+	text-decoration: none;
+}
+
+.game-desc {
+	margin: 10px 0 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #444;
+}
+
+/* 한국어 설명이 없어 영어 설명을 보여 줄 때 */
+.desc-lang {
+	margin-left: 4px;
+	font-size: 12px;
+	color: #999;
+	white-space: nowrap;
+}
+
+/* 블루오션 조합 추천 (OPP-003) */
+.blue-ocean th,
+.blue-ocean td.num {
+	white-space: nowrap;
+}
+
+.blue-ocean .score {
+	font-size: 16px;
+	color: #1f5f99;
+}
+
+.blue-ocean .score-detail {
+	display: block;
+	font-size: 12px;
+	color: #6b7280;
+	white-space: nowrap;
+}
+
+/* OPP-005: Steam 전체 평균보다 상위권 비율이 낮은 조합 */
+.blue-ocean .score-detail.below {
+	color: #b45309;
+	font-weight: 600;
+}
+
+.blue-ocean .examples a {
+	margin-right: 6px;
+	font-size: 13px;
+}
+
+.badge.rising {
+	margin-left: 6px;
+	background: #fdecea;
+	color: #c62828;
+}
+
+/* 수집 관리: 최근 자동 수집 기록 (GM_COLLECT_RUN) */
+.run-history {
+	margin-top: 12px;
+}
+.run-history summary {
+	cursor: pointer;
+	font-weight: 700;
+	padding: 6px 0;
+}
+.run-history td:nth-child(3) {
+	white-space: normal;
+}

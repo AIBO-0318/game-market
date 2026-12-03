@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main class="narrow">
+		<section class="card">
+			<h2>회원가입</h2>
+
+			<form th:action="@{/signup}" th:object="${signupForm}" method="post" class="form">
+				<label for="email">이메일</label>
+				<input type="email" id="email" th:field="*{email}" placeholder="example@email.com" autofocus>
+				<p class="field-error" th:if="${#fields.hasErrors('email')}" th:text="${#fields.errors('email')[0]}"></p>
+
+				<label for="password">비밀번호</label>
+				<input type="password" id="password" th:field="*{password}" placeholder="8~20자">
+				<p class="field-error" th:if="${#fields.hasErrors('password')}" th:text="${#fields.errors('password')[0]}"></p>
+
+				<label for="passwordConfirm">비밀번호 확인</label>
+				<input type="password" id="passwordConfirm" th:field="*{passwordConfirm}">
+				<p class="field-error" th:if="${#fields.hasErrors('passwordConfirm')}" th:text="${#fields.errors('passwordConfirm')[0]}"></p>
+
+				<label for="nickname">닉네임</label>
+				<input type="text" id="nickname" th:field="*{nickname}" placeholder="2~20자">
+				<p class="field-error" th:if="${#fields.hasErrors('nickname')}" th:text="${#fields.errors('nickname')[0]}"></p>
+
+				<button type="submit" class="btn">가입하기</button>
+			</form>
+
+			<p class="sub">이미 계정이 있나요? <a th:href="@{/login}">로그인</a></p>
+		</section>
+	</main>
+</body>
+</html>

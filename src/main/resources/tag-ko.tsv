@@ -1,0 +1,450 @@
+# Steam 태그 한글 이름 (화면 표시용, analysis/TagKorean)
+# 형식: 영어 태그 이름<TAB>한글 이름. RPG, FPS, VR처럼 영어 그대로 쓰는 태그는 넣지 않음
+# 스팀 한국어 상점 표기를 기준으로, 없으면 뜻이 통하게 옮김
+1980s	1980년대
+1990's	1990년대
+2D Fighter	2D 격투
+2D Platformer	2D 플랫포머
+360 Video	360도 동영상
+3D Fighter	3D 격투
+3D Platformer	3D 플랫포머
+4 Player Local	4인 로컬
+6DOF	6자유도
+8-bit Music	8비트 음악
+ATV	사륜 바이크
+Abstract	추상적
+Accounting	회계
+Action	액션
+Action RPG	액션 RPG
+Action RTS	액션 RTS
+Action Roguelike	액션 로그라이크
+Action-Adventure	액션 어드벤처
+Addictive	중독성
+Adventure	어드벤처
+Agriculture	농업
+Aliens	외계인
+Alternate History	대체 역사
+Ambient	앰비언트
+America	미국
+Animals	동물
+Animation & Modeling	애니메이션과 모델링
+Anime	애니메이션
+Arcade	아케이드
+Archery	궁술
+Arena Shooter	아레나 슈팅
+Artificial Intelligence	인공지능
+Assassin	암살자
+Assassins	암살자
+Asymmetric VR	비대칭 VR
+Asynchronous Multiplayer	비동기 멀티플레이어
+Atmospheric	분위기 있는
+Audio Production	오디오 제작
+Auto Battler	오토 배틀러
+Automation	자동화
+Automobile Sim	자동차 시뮬레이션
+Base-Building	기지 건설
+Baseball	야구
+Based On A Novel	소설 원작
+Basketball	농구
+Batman	배트맨
+Battle Royale	배틀 로얄
+Beat 'em up	벨트스크롤 액션
+Beautiful	아름다운
+Benchmark	벤치마크
+Bikes	자전거
+Billiards	당구
+Birds	새
+Blood	유혈
+Board Game	보드 게임
+Boomer Shooter	고전풍 FPS
+Boss Rush	보스 러시
+Bowling	볼링
+Boxing	복싱
+Building	건설
+Bullet Heaven	불릿 헤븐
+Bullet Hell	탄막
+Bullet Time	불릿 타임
+Capitalism	자본주의
+Capybaras	카피바라
+Card Battler	카드 배틀
+Card Game	카드 게임
+Cartoon	카툰
+Cartoony	만화풍
+Casual	캐주얼
+Cats	고양이
+Character Action Game	캐릭터 액션
+Character Customization	캐릭터 커스터마이징
+Chess	체스
+Choices Matter	선택이 중요한
+Choose Your Own Adventure	선택형 모험
+Cinematic	영화 같은
+City Builder	도시 건설
+Class-Based	클래스 기반
+Classic	고전
+Cleaning	청소
+Clicker	클리커
+Co-op	협동
+Co-op Campaign	협동 캠페인
+Coding	코딩
+Cold War	냉전
+Collectathon	수집형
+Colony Sim	식민지 시뮬레이션
+Colorful	다채로운
+Combat	전투
+Combat Racing	전투 레이싱
+Comedy	코미디
+Comic Book	만화책
+Competitive	경쟁
+Conspiracy	음모
+Controller	컨트롤러
+Conversation	대화
+Cooking	요리
+Cozy	아늑한
+Crafting	제작
+Creature Collector	크리처 수집
+Cricket	크리켓
+Crime	범죄
+Crowdfunded	크라우드 펀딩
+Cult	컬트
+Cult Classic	컬트 클래식
+Cute	귀여운
+Cyberpunk	사이버펑크
+Cycling	사이클링
+Dark	어두운
+Dark Comedy	다크 코미디
+Dark Fantasy	다크 판타지
+Dark Humor	블랙 코미디
+Dating Sim	연애 시뮬레이션
+Deckbuilding	덱 빌딩
+Demons	악마
+Design & Illustration	디자인과 일러스트레이션
+Destruction	파괴
+Detective	탐정
+Dialogue Heavy	대화 중심
+Dice	주사위
+Difficult	어려움
+Dinosaurs	공룡
+Diplomacy	외교
+Documentary	다큐멘터리
+Dog	개
+Dogs	개
+Dragons	드래곤
+Drama	드라마
+Driving	운전
+Dungeon Crawler	던전 탐험
+Dungeons & Dragons	던전 앤 드래곤
+Dwarf	드워프
+Dwarves	드워프
+Dynamic Narration	동적 내레이션
+Dystopian	디스토피아
+Early Access	앞서 해보기
+Economy	경제
+Education	교육
+Electronic	일렉트로닉
+Electronic Music	전자 음악
+Elf	엘프
+Emotional	감성적
+Epic	서사적
+Episodic	에피소드형
+Escape Room	방탈출
+Espionage	첩보
+Experience	체험
+Experimental	실험적
+Exploration	탐험
+Extraction Shooter	익스트랙션 슈터
+FMV	실사 영상
+Faith	신앙
+Family Friendly	가족 친화적
+Fantasy	판타지
+Farming	농사
+Farming Sim	농장 시뮬레이션
+Fast-Paced	빠른 전개
+Feature Film	장편 영화
+Female Protagonist	여성 주인공
+Fighting	격투
+First-Person	1인칭
+Fishing	낚시
+Flight	비행
+Football (American)	미식축구
+Football (Soccer)	축구
+Foreign	외국
+Fox	여우
+Foxes	여우
+Free To Play	무료 플레이
+Free to Play	무료 플레이
+Funny	웃긴
+Futuristic	미래
+Gambling	도박
+Game Development	게임 개발
+Gaming	게이밍
+God Game	신 게임
+Golf	골프
+Gore	고어
+Gothic	고딕
+Grand Strategy	대전략
+Great Soundtrack	훌륭한 사운드트랙
+Grid-Based Movement	격자 이동
+Gun Customization	총기 커스터마이징
+Hack and Slash	핵 앤 슬래시
+Hacking	해킹
+Hand-drawn	손그림
+Hardware	하드웨어
+Heist	강탈
+Hero Shooter	히어로 슈터
+Hex Grid	육각 격자
+Hidden Object	숨은 그림 찾기
+Historical	역사
+Hobby Sim	취미 시뮬레이션
+Hockey	하키
+Horror	공포
+Horses	말
+Hunting	사냥
+Idler	방치형
+Illuminati	일루미나티
+Immersive	몰입감
+Immersive Sim	이머시브 심
+Incremental	인크리멘탈
+Indie	인디
+Instrumental Music	기악곡
+Intentionally Awkward Controls	일부러 불편한 조작
+Interactive Fiction	인터랙티브 픽션
+Inventory Management	인벤토리 관리
+Investigation	수사
+Isometric	쿼터뷰
+Jet	제트기
+Job Simulator	직업 시뮬레이터
+Jump Scare	깜짝 공포
+Kickstarter	킥스타터
+LEGO	레고
+Lemmings	레밍즈
+Level Editor	레벨 에디터
+Life Sim	인생 시뮬레이션
+Linear	선형
+Local Co-Op	로컬 협동
+Local Multiplayer	로컬 멀티플레이어
+Logic	논리
+Loot	전리품
+Looter Shooter	루터 슈터
+Lore-Rich	풍부한 설정
+Lovecraftian	러브크래프트풍
+Magic	마법
+Mahjong	마작
+Management	경영
+Mars	화성
+Martial Arts	무술
+Massively Multiplayer	대규모 멀티플레이어
+Masterpiece	명작
+Match 3	매치 3
+Mature	성인
+Mechs	메카
+Medical Sim	의료 시뮬레이션
+Medieval	중세
+Memes	밈
+Metroidvania	메트로배니아
+Military	군사
+Mini Golf	미니 골프
+Minigames	미니게임
+Minimalist	미니멀리즘
+Mining	채굴
+Mod	모드
+Moddable	모드 지원
+Modern	현대
+Motocross	모토크로스
+Motorbike	오토바이
+Mouse only	마우스 전용
+Movie	영화
+Multiplayer	멀티플레이어
+Multiple Endings	멀티 엔딩
+Music	음악
+Music-Based Procedural Generation	음악 기반 절차적 생성
+Musou	무쌍
+Mystery	미스터리
+Mystery Dungeon	미스터리 던전
+Mythology	신화
+NSFW	선정적
+Narration	내레이션
+Narrative	서사
+Nature	자연
+Naval	해군
+Naval Combat	해전
+Ninja	닌자
+Noir	누아르
+Nonlinear	비선형
+Nostalgia	향수
+Nudity	노출
+Offroad	오프로드
+Old School	올드스쿨
+On-Rails Shooter	레일 슈팅
+Online Co-Op	온라인 협동
+Open World	오픈 월드
+Open World Survival Craft	오픈 월드 생존 제작
+Organizing	정리
+Otome	오토메
+Outbreak Sim	전염병 시뮬레이션
+Parkour	파쿠르
+Parody	패러디
+Party	파티
+Party Game	파티 게임
+Party-Based RPG	파티 기반 RPG
+Perma Death	영구 사망
+Philosophical	철학적
+Photo Editing	사진 편집
+Physics	물리
+Pinball	핀볼
+Pirates	해적
+Pixel Graphics	픽셀 그래픽
+Platformer	플랫포머
+Point & Click	포인트 앤 클릭
+Political	정치
+Political Sim	정치 시뮬레이션
+Politics	정치
+Pool	포켓볼
+Post-apocalyptic	포스트 아포칼립스
+Precision Platformer	정밀 플랫포머
+Procedural Generation	절차적 생성
+Programming	프로그래밍
+Psychedelic	사이키델릭
+Psychological	심리
+Psychological Horror	심리 공포
+Puzzle	퍼즐
+Puzzle-Platformer	퍼즐 플랫포머
+Quick-Time Events	퀵 타임 이벤트
+RPGMaker	RPG 쯔꾸르
+RTS	실시간 전략
+Racing	레이싱
+Real Time Tactics	실시간 전술
+Real-Time	실시간
+Real-Time with Pause	실시간 일시정지
+Realistic	사실적
+Reboot	리부트
+Relaxing	편안한
+Remake	리메이크
+Replay Value	반복 플레이
+Resource Management	자원 관리
+Retro	레트로
+Rhythm	리듬
+Robots	로봇
+Rock Music	록 음악
+Rogue-like	로그라이크
+Rogue-lite	로그라이트
+Roguelike Deckbuilder	로그라이크 덱빌딩
+Roguevania	로그배니아
+Romance	로맨스
+Rome	로마
+Runner	러너
+Sailing	항해
+Samurai	사무라이
+Sandbox	샌드박스
+Satire	풍자
+Sci-fi	SF
+Science	과학
+Score Attack	점수 경쟁
+Sequel	속편
+Sexual Content	선정적인 내용
+Shoot 'Em Up	슈팅
+Shooter	슈팅
+Shop Keeper	상점 운영
+Short	짧은
+Side Scroller	횡스크롤
+Silent Protagonist	말 없는 주인공
+Simulation	시뮬레이션
+Singleplayer	싱글 플레이어
+Skateboarding	스케이트보드
+Skating	스케이팅
+Skiing	스키
+Sniper	저격
+Snooker	스누커
+Snow	눈
+Snowboarding	스노보드
+Social Deduction	마피아 게임
+Software	소프트웨어
+Software Training	소프트웨어 교육
+Sokoban	소코반
+Solitaire	솔리테어
+Souls-like	소울라이크
+Soundtrack	사운드트랙
+Space	우주
+Space Sim	우주 시뮬레이션
+Spaceships	우주선
+Spectacle fighter	스펙터클 액션
+Spelling	철자
+Split Screen	화면 분할
+Sports	스포츠
+Stealth	잠입
+Steam Machine	스팀 머신
+Steampunk	스팀펑크
+Story Rich	풍부한 스토리
+Strategy	전략
+Strategy RPG	전략 RPG
+Stylized	스타일리시
+Submarine	잠수함
+Superhero	슈퍼히어로
+Supernatural	초자연
+Surreal	초현실
+Survival	생존
+Survival Horror	생존 공포
+Swordplay	검술
+Tabletop	테이블탑
+Tactical	전술
+Tactical RPG	전술 RPG
+Tanks	탱크
+Team-Based	팀 기반
+Tennis	테니스
+Text-Based	텍스트 기반
+Third Person	3인칭
+Third-Person Shooter	3인칭 슈팅
+Thriller	스릴러
+Time Attack	타임 어택
+Time Management	시간 관리
+Time Manipulation	시간 조작
+Time Travel	시간 여행
+Top-Down	탑다운
+Top-Down Shooter	탑다운 슈팅
+Touch-Friendly	터치 지원
+Tower Defense	타워 디펜스
+Trading	거래
+Trading Card Game	트레이딩 카드 게임
+Traditional Roguelike	정통 로그라이크
+Trains	기차
+Transhumanism	트랜스휴머니즘
+Transportation	운송
+Trivia	퀴즈
+Turn-Based	턴제
+Turn-Based Combat	턴제 전투
+Turn-Based Strategy	턴제 전략
+Turn-Based Tactics	턴제 전술
+Tutorial	튜토리얼
+Twin Stick Shooter	트윈 스틱 슈팅
+Typing	타자
+Underground	지하
+Underwater	수중
+Unforgiving	가혹한
+Utilities	유틸리티
+Vampire	뱀파이어
+Vampires	뱀파이어
+Vehicular Combat	차량 전투
+Video Production	동영상 제작
+Vikings	바이킹
+Villain Protagonist	악당 주인공
+Violent	폭력적
+Visual Novel	비주얼 노벨
+Voice Control	음성 조작
+Volleyball	배구
+Voxel	복셀
+Walking Simulator	워킹 시뮬레이터
+War	전쟁
+Wargame	워게임
+Warhammer 40K	워해머 40K
+Web Publishing	웹 퍼블리싱
+Well-Written	탄탄한 글
+Werewolves	늑대인간
+Western	서부극
+Wholesome	훈훈한
+Word Game	단어 게임
+World War I	1차 세계대전
+World War II	2차 세계대전
+Wrestling	레슬링
+Wuxia	무협
+Zombies	좀비
+Zoo	동물원
+e-sports	e스포츠

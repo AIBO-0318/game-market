@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+	<!--
+		플레이어 니즈 영역 (분석 리포트, 게임 페이지 공통)
+		사용: <section th:replace="~{fragments/needs :: section(${needs}, '보유자가 많은 유사 게임 20개의 리뷰')}"></section>
+		     페이지 끝에 <script th:replace="~{fragments/needs :: script}"></script> (한글 / English 전환)
+	-->
+			<section th:fragment="section(needs, scope)" class="card needs lang-ko" id="needs">
+				<div class="needs-title">
+					<h2>플레이어 니즈
+						<small class="count" th:text="${scope} + ' ' + ${#numbers.formatInteger(needs.reviewCount(), 1, 'COMMA')} + '개 기준, 키워드를 누르면 실제 리뷰 문장'">기준</small></h2>
+					<!-- 키워드 표시 언어 (분석은 영어 리뷰, 한글은 사전 번역) -->
+					<div class="lang-toggle" role="group" aria-label="키워드 표시 언어">
+						<button type="button" data-lang="ko" aria-pressed="true">한글</button>
+						<button type="button" data-lang="en" aria-pressed="false">English</button>
+					</div>
+				</div>
+				<p class="notice warn" th:if="${needs.insufficient()}"
+					th:text="'리뷰가 ' + ${needs.reviewCount()} + '개뿐이라 (' + ${needs.minReviews} + '개 미만) 일부 리뷰의 의견이 크게 반영될 수 있습니다.'">리뷰 부족</p>
+				<!-- 리뷰 작성 시기: "도움이 됨" 순으로 받아 오래된 리뷰가 많음 (지금 버전에서는 고쳐진 불만일 수 있음) -->
+				<p class="sub-left needs-age" th:if="${needs.age().total() > 0}">
+					리뷰 작성 시기: 최근 1년 <span th:text="${@fmt.percent(needs.age().recentRate())}">11%</span>,
+					1~3년 <span th:text="${@fmt.percent(needs.age().middleRate())}">23%</span>,
+					3년 넘음 <b th:text="${@fmt.percent(needs.age().oldRate())}">66%</b>.
+					<th:block th:if="${needs.age().oldWarning()}">"도움이 됨" 순으로 받은 리뷰라 오래된 리뷰가 많아서, 지금 버전에서는 이미 고쳐진 불만일 수 있습니다.</th:block>
+				</p>
+				<p th:if="${needs.empty() and !needs.insufficient()}" class="sub-left">추천, 비추천 리뷰에서 뚜렷하게 갈리는 키워드가 없습니다.</p>
+				<!-- 한눈에 보기: 한 줄 요약 + 분야별 요약 (교수님 피드백 2026-11-11 "일일이 분석하지 않아도 편하게") -->
+				<div class="needs-summary" th:unless="${needs.empty()}">
+					<p class="needs-oneline">
+						<span th:if="${!needs.liked.isEmpty()}">플레이어가 좋아하는 점은 <b class="good" th:text="${needs.likedSummary()}">좋아하는 점</b></span><span th:if="${!needs.liked.isEmpty() and !needs.disliked.isEmpty()}">, </span>
+						<span th:if="${!needs.disliked.isEmpty()}">가장 많은 불만은 <b class="bad" th:text="${needs.dislikedSummary()}">불만</b> 쪽입니다.</span>
+					</p>
+					<div class="two-col" th:if="${needs.hasCategories()}">
+						<div class="cat-col liked">
+							<h3>좋아하는 점, 분야별 <small>그 분야 키워드가 나온 추천 리뷰 비율</small></h3>
+							<ul class="cat-list">
+								<li th:each="c : ${needs.topLikedCategories()}">
+									<div class="needs-head"><b th:text="${c.category.label}">분야</b><small th:text="${@fmt.percent(c.rate)} + ', 리뷰 ' + ${c.reviewCount} + '개'">비율</small></div>
+									<div class="needs-bar"><span th:style="'width:' + ${needs.categoryBarPercent(c)} + '%'"></span></div>
+									<small class="needs-rate" th:text="${needs.categoryTerms(c)}">키워드</small>
+								</li>
+							</ul>
+							<p th:if="${needs.likedCategories.isEmpty()}" class="sub-left">분야로 묶을 키워드가 없습니다.</p>
+						</div>
+						<div class="cat-col disliked">
+							<h3>불만인 점, 분야별 <small>그 분야 키워드가 나온 비추천 리뷰 비율</small></h3>
+							<ul class="cat-list">
+								<li th:each="c : ${needs.topDislikedCategories()}">
+									<div class="needs-head"><b th:text="${c.category.label}">분야</b><small th:text="${@fmt.percent(c.rate)} + ', 리뷰 ' + ${c.reviewCount} + '개'">비율</small></div>
+									<div class="needs-bar"><span th:style="'width:' + ${needs.categoryBarPercent(c)} + '%'"></span></div>
+									<small class="needs-rate" th:text="${needs.categoryTerms(c)}">키워드</small>
+								</li>
+							</ul>
+							<p th:if="${needs.dislikedCategories.isEmpty()}" class="sub-left">분야로 묶을 키워드가 없습니다.</p>
+						</div>
+					</div>
+				</div>
+				<h3 class="needs-sub" th:unless="${needs.empty()}">키워드 자세히 보기</h3>
+				<div class="two-col" th:unless="${needs.empty()}">
+					<div class="needs-col liked">
+						<h3>플레이어가 좋아하는 점 <small>추천 리뷰</small></h3>
+						<ol class="needs-list">
+							<li th:each="k : ${needs.liked}">
+								<details>
+									<summary>
+										<div class="needs-head">
+											<b class="kw"><span class="ko" th:if="${needs.ko(k) != null}" th:text="${needs.ko(k)}">한글</span><span class="en" th:classappend="${needs.ko(k) == null} ? 'only'" th:text="${k.term}">keyword</span></b>
+											<small th:text="'게임 ' + ${k.gameCount} + '개, 리뷰 ' + ${k.reviewCount} + '개'">게임, 리뷰</small>
+										</div>
+										<div class="needs-bar"><span th:style="'width:' + ${needs.barPercent(k)} + '%'"></span></div>
+										<small class="needs-rate" th:text="'추천 리뷰의 ' + ${@fmt.percent(k.rate)} + ' (비추천 ' + ${@fmt.percent(k.otherRate)} + ')'">비율</small>
+									</summary>
+									<ul class="needs-examples">
+										<li th:each="e : ${k.examples}">
+											<q><span th:text="${e.before}"></span><mark th:text="${e.match}">keyword</mark><span th:text="${e.after}"></span></q>
+											<small th:text="${needs.gameName(e.appId)}">게임</small>
+										</li>
+										<li th:if="${k.examples.isEmpty()}" class="none">예시 문장을 찾지 못했습니다.</li>
+									</ul>
+								</details>
+							</li>
+						</ol>
+						<p th:if="${needs.liked.isEmpty()}" class="sub-left">뚜렷한 키워드가 없습니다.</p>
+					</div>
+					<div class="needs-col disliked">
+						<h3>플레이어가 불만인 점 <small>비추천 리뷰</small></h3>
+						<ol class="needs-list">
+							<li th:each="k : ${needs.disliked}">
+								<details>
+									<summary>
+										<div class="needs-head">
+											<b class="kw"><span class="ko" th:if="${needs.ko(k) != null}" th:text="${needs.ko(k)}">한글</span><span class="en" th:classappend="${needs.ko(k) == null} ? 'only'" th:text="${k.term}">keyword</span></b>
+											<small th:text="'게임 ' + ${k.gameCount} + '개, 리뷰 ' + ${k.reviewCount} + '개'">게임, 리뷰</small>
+										</div>
+										<div class="needs-bar"><span th:style="'width:' + ${needs.barPercent(k)} + '%'"></span></div>
+										<small class="needs-rate" th:text="'비추천 리뷰의 ' + ${@fmt.percent(k.rate)} + ' (추천 ' + ${@fmt.percent(k.otherRate)} + ')'">비율</small>
+									</summary>
+									<ul class="needs-examples">
+										<li th:each="e : ${k.examples}">
+											<q><span th:text="${e.before}"></span><mark th:text="${e.match}">keyword</mark><span th:text="${e.after}"></span></q>
+											<small th:text="${needs.gameName(e.appId)}">게임</small>
+										</li>
+										<li th:if="${k.examples.isEmpty()}" class="none">예시 문장을 찾지 못했습니다.</li>
+									</ul>
+								</details>
+							</li>
+						</ol>
+						<p th:if="${needs.disliked.isEmpty()}" class="sub-left">뚜렷한 키워드가 없습니다.</p>
+					</div>
+				</div>
+				<p class="data-note">
+					Steam 영어 리뷰(게임마다 "도움이 됨" 순 추천 50개, 비추천 50개)를 TF-IDF로 분석해, 반대쪽 리뷰보다 1.5배 이상 자주 나온 단어만 보여줍니다.
+					<th:block th:if="${needs.gameCount > 1}">"게임 N개"가 많을수록 한 게임이 아닌 소재 전체의 공통 의견입니다. 게임 이름과 검색한 소재 단어는 제외했습니다.</th:block>
+					분야별 비율은 분야 키워드가 하나라도 나온 리뷰를 한 번씩만 센 값입니다.
+					한글은 키워드 사전으로 옮긴 뜻이며, 사전에 없는 키워드와 리뷰 예시 문장은 원문(영어) 그대로 보여줍니다.
+				</p>
+			</section>
+
+	<!-- 플레이어 니즈 키워드 한글 / English 전환 (선택은 이 브라우저에만 기억) -->
+	<script th:fragment="script">
+		(function () {
+			const box = document.getElementById('needs');
+			if (!box) return;
+			const buttons = box.querySelectorAll('.lang-toggle button');
+			function show(lang) {
+				box.classList.toggle('lang-ko', lang === 'ko');
+				box.classList.toggle('lang-en', lang === 'en');
+				buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+			}
+			let saved = null;
+			try { saved = localStorage.getItem('needsLang'); } catch (e) { }
+			show(saved === 'en' ? 'en' : 'ko');
+			buttons.forEach(b => b.addEventListener('click', () => {
+				show(b.dataset.lang);
+				try { localStorage.setItem('needsLang', b.dataset.lang); } catch (e) { }
+			}));
+		})();
+	</script>
+</body>
+</html>

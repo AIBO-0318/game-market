@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+	게임 표의 게임 이름 칸 (검색 결과 유사 게임 SCH-003, 메인 대시보드 상위 게임 DSH-004 공통)
+	이름 아래에 [리뷰 분석](우리 게임 페이지, REV-006) [Steam 상점](새 탭) 버튼을 따로 둬서 어디로 가는지 알 수 있게 함
+	g: GameInfo
+-->
+<td th:fragment="cell(g)" class="game-cell">
+	<span class="game-name" th:text="${g.name}">게임</span>
+	<span class="game-links">
+		<a th:href="@{/games/{id}(id=${g.appId})}" class="mini-btn" title="게임 정보와 리뷰 분석 보기">리뷰 분석</a>
+		<a th:href="${g.storeUrl()}" target="_blank" rel="noopener" class="mini-btn steam" title="Steam 상점 페이지 (새 탭)">Steam 상점</a>
+	</span>
+</td>
+
+</body>
+</html>

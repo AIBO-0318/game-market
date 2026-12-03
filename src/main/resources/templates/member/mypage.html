@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이 페이지</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main>
+		<!-- 내 정보 -->
+		<section class="card" id="info">
+			<h2>내 정보</h2>
+			<dl class="info-list">
+				<dt>이메일</dt>
+				<dd th:text="${member.email}">user@test.com</dd>
+				<dt>닉네임</dt>
+				<dd th:text="${member.nickname}">닉네임</dd>
+				<dt>권한</dt>
+				<dd>
+					<span th:if="${member.role.name() == 'ADMIN'}" class="badge admin">관리자</span>
+					<span th:unless="${member.role.name() == 'ADMIN'}" class="badge">일반 회원</span>
+				</dd>
+				<dt>가입일</dt>
+				<dd th:text="${#temporals.format(member.createdAt, 'yyyy-MM-dd')}">2026-10-07</dd>
+			</dl>
+		</section>
+
+		<div class="two-col">
+			<!-- 닉네임 변경 -->
+			<section class="card" id="nickname">
+				<h2>닉네임 변경</h2>
+				<p class="notice" th:if="${section == 'nickname' and message != null}" th:text="${message}"></p>
+				<p class="field-error" th:if="${section == 'nickname' and error != null}" th:text="${error}"></p>
+
+				<form th:action="@{/my/nickname}" th:object="${nicknameForm}" method="post" class="form">
+					<label for="nicknameInput">새 닉네임</label>
+					<input type="text" id="nicknameInput" th:field="*{nickname}" placeholder="2~20자">
+					<button type="submit" class="btn">변경</button>
+				</form>
+			</section>
+
+			<!-- 비밀번호 변경 -->
+			<section class="card" id="password">
+				<h2>비밀번호 변경</h2>
+				<p class="notice" th:if="${section == 'password' and message != null}" th:text="${message}"></p>
+				<p class="field-error" th:if="${section == 'password' and error != null}" th:text="${error}"></p>
+
+				<form th:action="@{/my/password}" th:object="${passwordForm}" method="post" class="form">
+					<label for="currentPassword">현재 비밀번호</label>
+					<input type="password" id="currentPassword" th:field="*{currentPassword}">
+
+					<label for="newPassword">새 비밀번호</label>
+					<input type="password" id="newPassword" th:field="*{newPassword}" placeholder="8~20자">
+
+					<label for="newPasswordConfirm">새 비밀번호 확인</label>
+					<input type="password" id="newPasswordConfirm" th:field="*{newPasswordConfirm}">
+
+					<button type="submit" class="btn">변경</button>
+				</form>
+			</section>
+		</div>
+
+		<!-- 관심 소재 -->
+		<section class="card" id="interests">
+			<h2>관심 소재 <small class="count" th:text="${interests.size() + ' / ' + maxInterests}">0 / 20</small></h2>
+			<p class="notice" th:if="${section == 'interests' and message != null}" th:text="${message}"></p>
+			<p class="field-error" th:if="${section == 'interests' and error != null}" th:text="${error}"></p>
+
+			<form th:action="@{/my/interests}" th:object="${interestForm}" method="post" class="inline-form">
+				<input type="text" th:field="*{keyword}" placeholder="예) roguelike, 농장 경영, 좀비 생존" maxlength="50">
+				<button type="submit" class="btn">저장</button>
+			</form>
+
+			<p class="empty" th:if="${interests.isEmpty()}">저장한 관심 소재가 없습니다. 기획 중인 소재를 키워드로 저장해 두세요.</p>
+			<ul class="chips" th:unless="${interests.isEmpty()}">
+				<li th:each="interest : ${interests}" class="chip">
+					<a th:href="@{/search(q=${interest.keyword})}" th:text="${interest.keyword}" title="이 소재로 분석">roguelike</a>
+					<form th:action="@{/my/interests/{id}/delete(id=${interest.id})}" method="post" class="inline">
+						<button type="submit" class="chip-del" title="삭제" aria-label="삭제">×</button>
+					</form>
+				</li>
+			</ul>
+		</section>
+
+		<!-- 조회 이력 -->
+		<section class="card" id="history">
+			<h2>최근 조회 이력</h2>
+			<p class="empty" th:if="${histories.isEmpty()}">아직 검색 기록이 없습니다. 키워드 검색 기능이 추가되면 검색할 때마다 여기에 쌓입니다.</p>
+			<table class="table" th:unless="${histories.isEmpty()}">
+				<thead>
+					<tr><th>키워드</th><th class="num">유사 게임 수</th><th>검색 시각</th></tr>
+				</thead>
+				<tbody>
+					<tr th:each="h : ${histories}">
+						<td><a th:href="@{/search(q=${h.keyword})}" th:text="${h.keyword}">roguelike</a></td>
+						<td class="num" th:text="${h.resultCount}">0</td>
+						<td th:text="${#temporals.format(h.searchedAt, 'yyyy-MM-dd HH:mm')}">2026-10-07 10:00</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+	</main>
+</body>
+</html>

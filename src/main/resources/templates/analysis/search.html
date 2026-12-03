@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${result.byGame()} ? ${result.referenceGame.name} + ' 비슷한 게임 시장 분석' : ${result.query} + ' 시장성 분석'">시장성 분석</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<!-- Chart.js 4.6.1 (MIT), 인터넷 없이도 차트가 나오도록 프로젝트 안에 둠 -->
+<script th:src="@{/js/chart.umd.min.js}"></script>
+<script th:src="@{/js/charts.js}"></script>
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main>
+		<!-- 다시 검색 -->
+		<form th:action="@{/search}" method="get" class="search-form compact">
+			<input type="text" name="q" th:value="${result.query}" maxlength="100" required>
+			<button type="submit" class="btn">분석하기</button>
+		</form>
+
+		<!-- 제목, 매칭 태그, 관심 소재 저장 -->
+		<section class="card">
+			<div class="report-head">
+				<h2 th:if="${!result.byGame()}">'<span th:text="${result.query}">키워드</span>' 시장성 분석</h2>
+				<h2 th:if="${result.byGame()}">'<span th:text="${result.referenceGame.name}">게임</span>'와 비슷한 게임 시장 분석</h2>
+				<form th:action="@{/search/save}" method="post" class="inline">
+					<input type="hidden" name="q" th:value="${result.query}">
+					<button type="submit" class="btn-outline" th:text="${loginMember != null} ? '관심 소재로 저장' : '로그인하고 관심 소재로 저장'">관심 소재로 저장</button>
+				</form>
+			</div>
+			<p class="notice" th:if="${message != null}" th:text="${message}"></p>
+			<p class="field-error" th:if="${error != null}" th:text="${error}"></p>
+
+			<!-- 게임 이름 검색: 기준 게임 -->
+			<div class="ref-game" th:if="${result.byGame()}" th:with="g=${result.referenceGame}">
+				<span class="label">기준 게임</span>
+				<a th:href="@{/games/{id}(id=${g.appId})}" th:text="${g.name}" title="게임 정보와 리뷰 분석 보기">게임</a>
+				<a th:href="@{/games/{id}(id=${g.appId})}" class="chip-link">이 게임 리뷰 분석</a>
+				<span th:text="${g.releaseYear()} != null ? ${g.releaseYear()} + '년' : '출시일 없음'">연도</span>
+				<span th:text="${@fmt.price(g.priceCents)}">가격</span>
+				<span th:text="'보유자 ' + ${@fmt.korean(g.ownersMin)} + ' ~ ' + ${@fmt.korean(g.ownersMax)}">보유자</span>
+				<span th:text="'긍정률 ' + ${@fmt.percent(g.positiveRate())}">긍정률</span>
+				<span th:if="${g.currentPlayers() != null}" th:text="'현재 ' + ${@fmt.korean(g.currentPlayers())} + '명 플레이 중'">동시접속자</span>
+			</div>
+
+			<div class="matched">
+				<span class="label" th:text="${result.byGame()} ? '기준 태그' : '매칭된 태그'">매칭된 태그</span>
+				<span th:if="${result.matchedTags.isEmpty()}" class="empty" th:text="${result.byGame()} ? '없음 (이 게임은 태그 정보가 없음)' : '없음 (게임 이름과 설명에서만 찾음)'">없음</span>
+				<span th:each="t : ${result.matchedTags}" class="badge" th:text="${@fmt.tag(t)}">태그</span>
+			</div>
+
+			<!-- 키워드 검색: 이름에 검색어가 들어간 게임 -->
+			<div class="matched" th:if="${!result.gameCandidates.isEmpty()}">
+				<span class="label">게임 이름으로 분석하기</span>
+				<a th:each="g : ${result.gameCandidates}" th:href="@{/search(q=${g.name})}" th:text="${g.name}" class="chip-link">게임</a>
+			</div>
+
+			<ul class="summary">
+				<li th:each="s : ${report.summary}" th:text="${s}">요약</li>
+			</ul>
+		</section>
+
+		<!-- 결과 없음 -->
+		<section class="card" th:if="${result.count() == 0}">
+			<h2>유사한 게임을 찾지 못했습니다</h2>
+			<div class="suggest" th:if="${!result.suggestions.isEmpty()}">
+				<span>혹시 이 키워드인가요?</span>
+				<a th:each="s : ${result.suggestions}" th:href="@{/search(q=${s})}" th:text="${s}" class="btn-outline">추천</a>
+			</div>
+			<ul class="tips">
+				<li>영어 태그로 검색해 보세요. 예) roguelike, farming sim, survival, deckbuilding</li>
+				<li>쉼표로 여러 소재를 함께 입력할 수 있습니다. 예) 좀비, 생존</li>
+				<li>상세 수집된 게임이 적으면 결과가 적을 수 있습니다.</li>
+			</ul>
+		</section>
+
+		<th:block th:if="${result.count() > 0}">
+			<!-- 핵심 지표 -->
+			<div class="stat-row cards">
+				<div class="stat"><span>유사 게임</span><b th:text="${report.gameCount} + '개'">0</b>
+					<small th:text="'유료 ' + ${report.paidCount} + ' / 무료 ' + ${report.freeCount}">유료/무료</small></div>
+				<div class="stat"><span>추정 보유자 중앙값</span><b th:text="${@fmt.korean(report.medianOwners)} + '명'">0</b>
+					<small th:text="'합계 ' + ${@fmt.korean(report.totalOwners)} + '명'">합계</small></div>
+				<div class="stat"><span>게임당 추정 매출 중앙값</span><b th:text="${@fmt.dollars(report.medianRevenue)}">0</b>
+					<small th:text="'중앙 가격 ' + ${@fmt.price(report.medianPriceCents)}">중앙 가격</small></div>
+				<div class="stat"><span>유료 게임 추정 매출 합계</span>
+					<b th:text="${@fmt.korean(report.revenueMin)} + ' ~ ' + ${@fmt.dollars(report.revenueMax)}">0</b>
+					<small>보유자 범위 x 정가</small></div>
+				<div class="stat"><span>평균 긍정 평가율</span><b th:text="${@fmt.percent(report.avgPositiveRate)}">0%</b>
+					<small>리뷰 10개 이상 게임</small></div>
+				<div class="stat"><span>현재 동시접속자 합계</span>
+					<b th:text="${report.playersGameCount > 0} ? ${@fmt.korean(report.totalPlayers)} + '명' : '-'">0</b>
+					<small th:text="${report.playersGameCount > 0} ? '중앙값 ' + ${@fmt.korean(report.medianPlayers)} + '명, 게임 ' + ${report.playersGameCount} + '개 기준' : '아직 수집 전'">중앙값</small></div>
+				<div class="stat" th:classappend="'grade-' + ${report.competition.grade}"><span>경쟁 강도</span>
+					<b th:text="${report.competition.grade}">보통</b>
+					<small th:text="'최근 3년 출시 ' + ${@fmt.percent(report.competition.recentShare)}">최근</small></div>
+			</div>
+
+			<!-- 차트 -->
+			<div class="two-col">
+				<section class="card">
+					<h2>연도별 출시 추이 <small class="count">막대: 출시 수, 선: 게임 1개당 추정 보유자 중앙값</small></h2>
+					<div class="chart-box"><canvas id="yearChart"></canvas></div>
+					<p class="chart-note">연한 막대(최근 2년)는 집계 중입니다. 출시된 지 얼마 안 된 게임은 보유자가 아직 덜 쌓여 수집 기준(보유자 5만 명 이상)에 적게 들어오므로, 출시가 줄어든 것으로 보지 마세요.</p>
+				</section>
+				<section class="card">
+					<h2>가격대별 게임 수와 보유자 <small class="count">막대: 게임 수, 선: 게임 1개당 추정 보유자 중앙값</small></h2>
+					<div class="chart-box"><canvas id="priceChart"></canvas></div>
+				</section>
+			</div>
+
+			<div class="two-col">
+				<section class="card">
+					<h2>경쟁 강도: <span th:text="${report.competition.grade}">보통</span></h2>
+					<ul class="tips">
+						<li th:each="r : ${report.competition.reasons}" th:text="${r}">이유</li>
+					</ul>
+				</section>
+				<section class="card">
+					<h2>함께 많이 쓰인 태그 <small class="count">기획 참고용</small></h2>
+					<div class="chart-box"><canvas id="relatedChart"></canvas></div>
+				</section>
+			</div>
+
+			<!-- 플레이어 니즈 (REV-003, 공통 조각) -->
+			<th:block th:if="${needs != null}">
+				<section th:replace="~{fragments/needs :: section(${needs}, '보유자가 많은 유사 게임 ' + ${needs.gameCount} + '개의 리뷰')}"></section>
+			</th:block>
+
+			<!-- 블루오션 조합 추천 (OPP-003) -->
+			<section class="card blue-ocean" th:if="${blueOcean != null}">
+				<h2>블루오션 조합 추천 <small class="count">내 소재에 더하면 좋은 태그</small></h2>
+				<p class="sub-left" th:if="${!blueOcean.baseTags.isEmpty()}">
+					기준 태그: <span th:each="t : ${blueOcean.baseTags}" th:text="${@fmt.tag(t)}" class="mini-tag">태그</span>
+				</p>
+
+				<p class="empty" th:if="${!blueOcean.calculated()}">태그 조합 통계를 아직 계산하지 않았습니다. (새벽 자동 수집 때 계산)</p>
+				<p class="empty" th:if="${blueOcean.calculated() and blueOcean.baseTags.isEmpty()}">검색어와 매칭된 소재 태그가 없어 조합을 추천할 수 없습니다.</p>
+				<p class="empty" th:if="${blueOcean.calculated() and !blueOcean.baseTags.isEmpty() and blueOcean.empty()}">기준 태그와 함께 쓰인 게임이 5개 이상인 조합이 없습니다.</p>
+
+				<th:block th:if="${!blueOcean.empty()}">
+					<div th:replace="~{fragments/blue-ocean :: table(${blueOcean}, false)}"></div>
+				</th:block>
+				<th:block th:if="${blueOcean.calculated()}">
+					<p th:replace="~{fragments/blue-ocean :: note(${blueOcean})}"></p>
+				</th:block>
+			</section>
+
+
+			<!-- 유사 게임 목록 -->
+			<section class="card">
+				<h2>유사 게임 <small class="count" th:text="${result.count() > 50} ? '유사도 상위 50개 / 전체 ' + ${result.count()} + '개' : '전체 ' + ${result.count()} + '개'">전체</small></h2>
+				<div class="table-wrap">
+					<table class="table">
+						<thead>
+							<tr>
+								<th>#</th><th>게임</th><th>출시</th><th class="num">가격</th>
+								<th class="num">추정 보유자</th><th class="num">긍정률</th><th class="num">현재 동시접속자</th><th class="num">유사도</th><th>주요 태그</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="s, st : ${topGames}">
+								<td th:text="${st.count}">1</td>
+								<td th:replace="~{fragments/game-links :: cell(${s.game})}"></td>
+								<td th:text="${s.game.releaseYear()} ?: '-'">2020</td>
+								<td class="num" th:text="${@fmt.price(s.game.priceCents)}">$0</td>
+								<td class="num" th:text="${@fmt.korean(s.game.ownersMin)} + ' ~ ' + ${@fmt.korean(s.game.ownersMax)}">0</td>
+								<td class="num" th:text="${@fmt.percent(s.game.positiveRate())}">0%</td>
+								<td class="num" th:text="${s.game.currentPlayers() != null} ? ${@fmt.korean(s.game.currentPlayers())} + '명' : '-'">0</td>
+								<td class="num"><span class="sim" th:text="${s.similarityPercent()} + '%'">0%</span></td>
+								<td class="tags"><span th:each="t : ${s.topTags}" th:text="${@fmt.tag(t)}" class="mini-tag">태그</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<p class="data-note">
+				보유자 수는 SteamSpy 추정 범위, 매출은 "보유자 x 정가"로 단순 추정한 값입니다 (할인, 환불, 지역 가격, 수수료 미반영).
+				수집 대상이 SteamSpy 보유자 상위 게임이라 실제 시장보다 성공작 위주로 집계됩니다.
+			</p>
+		</th:block>
+	</main>
+
+	<script th:replace="~{fragments/needs :: script}"></script>
+	<script th:if="${result.count() > 0}" th:inline="javascript">
+		const data = JSON.parse(/*[[${chartJson}]]*/ '{}');
+		barLineChart('yearChart', data.years, data.yearCounts, '출시 수', data.yearMedianOwners, '보유자 중앙값', data.incompleteFrom);
+		barLineChart('priceChart', data.priceLabels, data.priceCounts, '게임 수', data.priceMedianOwners, '보유자 중앙값');
+		hBarChart('relatedChart', data.relatedTags, data.relatedCounts, '게임 수', '개');
+	</script>
+</body>
+</html>

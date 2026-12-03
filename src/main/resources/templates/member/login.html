@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main class="narrow">
+		<section class="card">
+			<h2>로그인</h2>
+
+			<p class="notice" th:if="${param.signup}">회원가입이 완료되었습니다. 로그인해 주세요.</p>
+			<p class="notice warn" th:if="${redirect}">로그인이 필요한 페이지입니다.</p>
+			<p class="field-error" th:if="${loginError}" th:text="${loginError}"></p>
+
+			<form th:action="@{/login}" th:object="${loginForm}" method="post" class="form">
+				<!-- 로그인 후 돌아갈 페이지 -->
+				<input type="hidden" name="redirect" th:value="${redirect}" th:if="${redirect}">
+
+				<label for="email">이메일</label>
+				<input type="email" id="email" th:field="*{email}" autofocus>
+				<p class="field-error" th:if="${#fields.hasErrors('email')}" th:text="${#fields.errors('email')[0]}"></p>
+
+				<label for="password">비밀번호</label>
+				<input type="password" id="password" th:field="*{password}">
+				<p class="field-error" th:if="${#fields.hasErrors('password')}" th:text="${#fields.errors('password')[0]}"></p>
+
+				<button type="submit" class="btn">로그인</button>
+			</form>
+
+			<p class="sub">계정이 없나요? <a th:href="@{/signup}">회원가입</a></p>
+		</section>
+	</main>
+</body>
+</html>

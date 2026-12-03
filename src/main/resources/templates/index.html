@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 소재 시장성 분석</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<!-- Chart.js 4.6.1 (MIT), 인터넷 없이도 차트가 나오도록 프로젝트 안에 둠 -->
+<script th:src="@{/js/chart.umd.min.js}"></script>
+<script th:src="@{/js/charts.js}"></script>
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main>
+		<!-- 검색 -->
+		<section class="hero">
+			<h1>이 소재, 시장에서 통할까?</h1>
+			<p>기획 중인 게임 소재나 참고하는 게임 이름을 입력하면 유사한 Steam 게임을 찾아 판매 규모와 시장 추이를 분석합니다.</p>
+			<form th:action="@{/search}" method="get" class="search-form">
+				<input type="text" name="q" placeholder="소재 키워드 또는 게임 이름. 예) 농장 경영, roguelike, 스타듀밸리" maxlength="100" required autofocus>
+				<button type="submit" class="btn">분석하기</button>
+			</form>
+			<div class="example-chips">
+				<span>예시</span>
+				<a th:each="ex : ${examples}" th:href="@{/search(q=${ex})}" th:text="${ex}" class="chip-link">예시</a>
+			</div>
+			<div class="example-chips" th:if="${interests != null and !interests.isEmpty()}">
+				<span>내 관심 소재</span>
+				<a th:each="i : ${interests}" th:href="@{/search(q=${i.keyword})}" th:text="${i.keyword}" class="chip-link mine">관심</a>
+			</div>
+		</section>
+
+		<!-- 데이터 없음 -->
+		<section class="card" th:if="${dashboard.gameCount == 0}">
+			<h2>아직 분석할 데이터가 없습니다</h2>
+			<p class="empty">관리자가 <b>수집 관리</b>에서 목록 수집과 상세 수집을 실행하면 분석할 수 있습니다.</p>
+		</section>
+
+		<th:block th:if="${dashboard.gameCount > 0}">
+			<div class="stat-row cards">
+				<div class="stat"><span>분석 대상 게임</span><b th:text="${#numbers.formatInteger(dashboard.gameCount, 1, 'COMMA')} + '개'">0</b></div>
+				<div class="stat"><span>사용된 유저 태그</span><b th:text="${#numbers.formatInteger(dashboard.tagCount, 1, 'COMMA')} + '종'">0</b></div>
+			</div>
+
+			<!-- 기회 조합 Top 10 (OPP-004) -->
+			<section class="card blue-ocean" th:if="${topOpportunities.calculated() and !topOpportunities.empty()}">
+				<h2>기회 조합 Top 10 <small class="count">수요는 높고 게임은 적은 태그 조합, 소재 아이디어용</small></h2>
+				<div th:replace="~{fragments/blue-ocean :: table(${topOpportunities}, true)}"></div>
+				<p class="sub-left">같은 태그는 한 번만 보여줍니다. 조합을 누르면 그 조합의 시장 분석과 더할 태그 추천을 볼 수 있습니다.</p>
+				<p th:replace="~{fragments/blue-ocean :: note(${topOpportunities})}"></p>
+			</section>
+
+			<section class="card">
+				<h2>태그별 시장 규모 <small class="count">주요 태그로 붙은 게임들의 추정 보유자 합계, 상위 15개</small></h2>
+				<div class="chart-box tall"><canvas id="tagChart"></canvas></div>
+			</section>
+
+			<div class="two-col">
+				<section class="card">
+					<h2>연도별 출시, 판매 추이 <small class="count">판매는 출시 연도별 추정 보유자 합계 (SteamSpy 추정)</small></h2>
+					<div class="chart-box"><canvas id="yearChart"></canvas></div>
+					<p class="chart-note">연한 막대(최근 2년)는 집계 중입니다. 출시된 지 얼마 안 된 게임은 보유자가 아직 덜 쌓여 수집 기준(보유자 5만 명 이상)에 적게 들어오므로, 출시나 판매가 줄어든 것으로 보지 마세요.</p>
+				</section>
+				<section class="card">
+					<h2>가격대 분포</h2>
+					<div class="chart-box"><canvas id="priceChart"></canvas></div>
+				</section>
+			</div>
+
+			<section class="card">
+				<h2>추정 보유자 상위 게임</h2>
+				<div class="table-wrap">
+					<table class="table">
+						<thead>
+							<tr><th>#</th><th>게임</th><th>출시</th><th class="num">가격</th><th class="num">추정 보유자</th><th class="num">긍정률</th></tr>
+						</thead>
+						<tbody>
+							<tr th:each="g, st : ${dashboard.topGames}">
+								<td th:text="${st.count}">1</td>
+								<td th:replace="~{fragments/game-links :: cell(${g})}"></td>
+								<td th:text="${g.releaseYear()} ?: '-'">2020</td>
+								<td class="num" th:text="${@fmt.price(g.priceCents)}">$0</td>
+								<td class="num" th:text="${@fmt.korean(g.ownersMin)} + ' ~ ' + ${@fmt.korean(g.ownersMax)}">0</td>
+								<td class="num" th:text="${@fmt.percent(g.positiveRate())}">0%</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<p class="data-note">
+				데이터: Steam 스토어 API, SteamSpy. 보유자 수는 SteamSpy 추정 범위이며, 수집 대상은 SteamSpy 보유자 상위 게임입니다.
+			</p>
+		</th:block>
+	</main>
+
+	<script th:if="${dashboard.gameCount > 0}" th:inline="javascript">
+		const data = JSON.parse(/*[[${chartJson}]]*/ '{}');
+		hBarChart('tagChart', data.tagNames, data.tagOwners, '추정 보유자 합계', '명');
+		barLineChart('yearChart', data.years, data.yearCounts, '출시 수', data.yearTotalOwners, '보유자 합계', data.incompleteFrom);
+		barLineChart('priceChart', data.priceLabels, data.priceCounts, '게임 수');
+	</script>
+</body>
+</html>

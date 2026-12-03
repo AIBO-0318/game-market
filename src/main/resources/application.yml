@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: game-market
+  # 비밀값(JWT 키, Steam API 키)은 별도 파일에서 불러옴
+  config:
+    import: optional:classpath:application-secret.yml
+
+  # Oracle XE (기존 c##hr 계정 사용, 테이블은 GM_ 접두어로 구분)
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/xe
+    username: c##hr
+    password: hr
+
+  jpa:
+    hibernate:
+      # 엔티티 기준으로 테이블 자동 생성/컬럼 추가 (개발용)
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 100
+          fetch_size: 100
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+
+jwt:
+  # 액세스 토큰 유효시간 (ms) - 24시간
+  expiration-ms: 86400000
+  cookie-name: ACCESS_TOKEN
+
+# 새벽 자동 수집 (COL-007) - 앱이 켜져 있을 때만 실행
+collect:
+  auto:
+    enabled: true
+    cron: "0 0 3 * * *"   # 매일 03:00
+    seed-retry-cron: "0 30 7 * * *"   # 새벽에 목록 갱신만 실패한 날 07:30에 목록 갱신 다시 시도 (SteamSpy가 새벽 3~5시에 자주 과부하)
+    seed-pages: 10        # 목록 갱신 10페이지 (보유자 상위 10,000개)
+    refresh-days: 30      # 상세 수집 후 30일이 지난 게임은 다시 받음
+
+steam:
+  store-url: https://store.steampowered.com
+  web-api-url: https://api.steampowered.com
+  steamspy-url: https://steamspy.com/api.php

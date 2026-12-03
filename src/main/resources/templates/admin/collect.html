@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 수집 관리</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main>
+		<p class="field-error" th:if="${error}" th:text="${error}"></p>
+
+		<!-- DB 현황 -->
+		<section class="card">
+			<h2>DB 현황</h2>
+			<div class="stat-row">
+				<div class="stat"><span>수집된 게임</span><b id="gameCount" th:text="${#numbers.formatInteger(stats.gameCount, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>상세 완료</span><b id="detailDone" th:text="${#numbers.formatInteger(stats.detailDone, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>상세 대기</span><b id="detailPending" th:text="${#numbers.formatInteger(stats.detailPending, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>태그 종류</span><b id="tagCount" th:text="${#numbers.formatInteger(stats.tagCount, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>게임-태그 연결</span><b id="gameTagCount" th:text="${#numbers.formatInteger(stats.gameTagCount, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>동시접속자 확인</span><b id="playersChecked" th:text="${#numbers.formatInteger(stats.playersChecked, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>리뷰 받은 게임</span><b id="reviewGames" th:text="${#numbers.formatInteger(stats.reviewGames, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>저장된 리뷰</span><b id="reviewCount" th:text="${#numbers.formatInteger(stats.reviewCount, 1, 'COMMA')}">0</b></div>
+				<div class="stat"><span>태그 조합 통계</span><b id="tagPairCount" th:text="${#numbers.formatInteger(stats.tagPairCount, 1, 'COMMA')}">0</b></div>
+			</div>
+		</section>
+
+		<!-- 새벽 자동 수집 -->
+		<section class="card">
+			<h2>새벽 자동 수집 <small class="count">매일 03:00, 앱이 켜져 있을 때만 실행</small></h2>
+			<p class="sub-left">목록 갱신(보유자, 리뷰 수, 가격) → 새 게임 상세 수집 → 30일 지난 상세 재수집 → 리뷰 수집(새 게임, 30일 지난 게임) → 동시접속자 갱신 → 태그 조합 통계 갱신 순서로 실행합니다. 수동 수집이 실행 중이면 그날은 건너뜁니다. 새벽에는 SteamSpy가 자주 과부하라 목록 갱신만 실패한 날은 아침 07:30에 목록 갱신과 태그 조합 통계만 다시 실행하고, 그 결과를 그날 기록 뒤에 덧붙입니다.</p>
+			<div class="stat-row">
+				<div class="stat"><span>다음 실행</span><b id="nextRun" th:text="${auto.nextRun}">-</b></div>
+				<div class="stat"><span>마지막 결과</span><b id="lastResult" class="auto-result" th:text="${auto.lastResult}">-</b></div>
+			</div>
+			<form th:action="@{/admin/collect/auto}" method="post" class="auto-now"
+				onsubmit="return confirm('새벽 자동 수집과 같은 순서로 지금 전체 수집을 시작합니다.
+평소에는 약 1시간, 리뷰를 처음 받거나 30일 지난 재수집이 있으면 3~4시간 걸릴 수 있습니다.')">
+				<button type="submit" class="btn run-btn">지금 자동 수집 실행</button>
+				<span class="sub-left">목록 갱신부터 태그 조합 통계 갱신까지 새벽 자동 수집과 같은 순서로 한 번에 실행.</span>
+			</form>
+			<details class="run-history" th:unless="${runs.isEmpty()}">
+				<summary>최근 자동 수집 기록 <small class="count" th:text="${#lists.size(runs)} + '회'">7회</small></summary>
+				<div class="table-wrap">
+					<table class="table">
+						<thead>
+							<tr><th>시작</th><th>종료</th><th>결과</th><th>실행</th></tr>
+						</thead>
+						<tbody>
+							<tr th:each="r : ${runs}">
+								<td th:text="${#temporals.format(r.startedAt, 'MM-dd HH:mm')}">11-17 03:00</td>
+								<td th:text="${r.finishedAt == null ? '-' : #temporals.format(r.finishedAt, 'MM-dd HH:mm')}">11-17 03:58</td>
+								<td th:text="${r.result}">완료</td>
+								<td th:text="${r.byButton ? '버튼' : '새벽 자동'}">새벽 자동</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="data-note">GM_COLLECT_RUN에 저장되어 앱을 다시 켜도 남습니다. 최근 7회만 표시.</p>
+			</details>
+		</section>
+
+		<!-- 수집 실행 -->
+		<section class="card">
+			<h2>수동 수집 실행</h2>
+			<div class="collect-actions">
+				<form th:action="@{/admin/collect/seed}" method="post" class="collect-form">
+					<h3>1단계 목록 수집</h3>
+					<p class="sub-left">SteamSpy에서 보유자 많은 순으로 1페이지당 1,000개. 페이지 사이 60초 대기. 새 게임은 보유자 5만 이상만 추가하고, 이미 받은 범위에서 처음 보는 게임이 절반을 넘는 페이지는 SteamSpy 응답 이상으로 보고 그 페이지만 건너뜀 (연속 2페이지 실패 시 중단).</p>
+					<label>페이지 수 <input type="number" name="pages" value="5" min="1" max="50"></label>
+					<button type="submit" class="btn run-btn">목록 수집 시작</button>
+				</form>
+
+				<form th:action="@{/admin/collect/detail}" method="post" class="collect-form">
+					<h3>2단계 상세 수집</h3>
+					<p class="sub-left">태그, 투표수, 출시일, 장르, 설명. 게임당 약 1.6초 (1,000개 ≈ 27분). 중간에 멈춰도 이어서 진행.</p>
+					<label>게임 수 <input type="number" name="limit" value="1000" min="1" max="20000"></label>
+					<button type="submit" class="btn run-btn">상세 수집 시작</button>
+				</form>
+
+				<form th:action="@{/admin/collect/players}" method="post" class="collect-form">
+					<h3>동시접속자 갱신</h3>
+					<p class="sub-left">Steam Web API로 분석 대상 게임의 현재 동시접속자 수만 다시 받음. 게임당 약 0.4초 (5,000개 ≈ 33분). 상세 수집 때도 함께 받음.</p>
+					<button type="submit" class="btn run-btn">동시접속자 갱신 시작</button>
+				</form>
+
+				<form th:action="@{/admin/collect/reviews}" method="post" class="collect-form">
+					<h3>리뷰 수집</h3>
+					<p class="sub-left">플레이어 니즈 분석용. 게임마다 "도움이 됨" 순으로 추천 리뷰 50개, 비추천 리뷰 50개 (영어). 아직 안 받은 게임만, 게임당 약 1.3초 (5,000개 ≈ 1시간 50분). 중간에 멈춰도 이어서 진행.</p>
+					<label>게임 수 <input type="number" name="limit" value="5000" min="1" max="20000"></label>
+					<button type="submit" class="btn run-btn">리뷰 수집 시작</button>
+				</form>
+
+				<form th:action="@{/admin/collect/tag-pairs}" method="post" class="collect-form">
+					<h3>태그 조합 통계 갱신</h3>
+					<p class="sub-left">블루오션 조합 추천용. 게임마다 주요 소재 태그(가중치 0.5 이상, 장르와 일반 태그 제외)를 두 개씩 묶어 조합별 게임 수, 보유자 중앙값, 리뷰 수 중앙값, 최근 3년 출시 비중을 계산. 게임 5개 미만 조합은 제외. API 호출 없이 DB 데이터로 계산 (수십 초).</p>
+					<p class="sub-left">마지막 계산: <b id="tagPairsAt" th:text="${auto.tagPairsAt}">-</b></p>
+					<button type="submit" class="btn run-btn">태그 조합 통계 갱신</button>
+				</form>
+			</div>
+		</section>
+
+		<!-- 진행 상황 -->
+		<section class="card">
+			<h2>진행 상황</h2>
+			<div class="progress-head">
+				<b id="phase" th:text="${status.phase}">대기</b>
+				<span id="counts"></span>
+				<form th:action="@{/admin/collect/stop}" method="post" class="inline">
+					<button type="submit" id="stopBtn" class="btn-stop" th:disabled="${!status.running}">중지</button>
+				</form>
+			</div>
+			<div class="progress"><div id="bar" class="progress-bar"></div></div>
+			<p class="sub-left" id="current"></p>
+			<pre id="logs" class="logs"></pre>
+		</section>
+	</main>
+
+	<script>
+		const fmt = n => Number(n).toLocaleString('ko-KR');
+
+		function render(data) {
+			const s = data.status, st = data.stats;
+			for (const key of Object.keys(st)) {
+				const el = document.getElementById(key);
+				if (el) el.textContent = fmt(st[key]);
+			}
+
+			document.getElementById('nextRun').textContent = data.auto.nextRun;
+			document.getElementById('lastResult').textContent = data.auto.lastResult;
+			document.getElementById('tagPairsAt').textContent = data.auto.tagPairsAt;
+			document.getElementById('phase').textContent = s.phase;
+			document.getElementById('stopBtn').disabled = !s.running;
+			document.querySelectorAll('.run-btn').forEach(b => b.disabled = s.running);
+
+			const pct = s.total > 0 ? Math.round(s.processed * 100 / s.total) : 0;
+			document.getElementById('bar').style.width = (s.running ? pct : 0) + '%';
+
+			let counts = '';
+			if (s.running) {
+				counts = `${fmt(s.processed)} / ${fmt(s.total)} (${pct}%), 오류 ${s.errorCount}`;
+				if (s.remainingSeconds > 0) {
+					const m = Math.floor(s.remainingSeconds / 60), sec = s.remainingSeconds % 60;
+					counts += `, 남은 시간 약 ${m}분 ${sec}초`;
+				}
+			} else if (s.finishedAt) {
+				counts = `마지막 작업 종료 ${s.finishedAt}`;
+			}
+			document.getElementById('counts').textContent = counts;
+			document.getElementById('current').textContent = s.running && s.current ? '처리 중: ' + s.current : '';
+			document.getElementById('logs').textContent = s.logs.join('\n') || '로그 없음';
+		}
+
+		async function poll() {
+			try {
+				const res = await fetch('/admin/collect/status');
+				if (res.ok) render(await res.json());
+			} catch (e) {
+				// 서버 재시작 중이면 다음 주기에 다시 시도
+			}
+		}
+
+		poll();
+		setInterval(poll, 2000);
+	</script>
+</body>
+</html>

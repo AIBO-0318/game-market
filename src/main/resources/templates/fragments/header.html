@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+	<!-- 공통 상단 메뉴: 각 화면에서 <header th:replace="~{fragments/header :: header}"></header> 로 사용 -->
+	<header th:fragment="header" class="topbar">
+		<span class="brand">게임 소재, 장르 시장성 분석</span>
+		<nav>
+			<a th:href="@{/}">홈</a>
+			<th:block th:if="${loginMember}">
+				<a th:if="${loginMember.role == 'ADMIN'}" th:href="@{/admin/collect}">수집 관리</a>
+				<a th:href="@{/my}">마이 페이지</a>
+				<span class="who"><b th:text="${loginMember.nickname}">닉네임</b>님</span>
+				<form th:action="@{/logout}" method="post" class="inline">
+					<button type="submit" class="link-btn">로그아웃</button>
+				</form>
+			</th:block>
+			<th:block th:unless="${loginMember}">
+				<a th:href="@{/login}">로그인</a>
+				<a th:href="@{/signup}" class="btn-small">회원가입</a>
+			</th:block>
+		</nav>
+	</header>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${g.name} + ' 리뷰 분석'">게임 리뷰 분석</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header th:replace="~{fragments/header :: header}"></header>
+
+	<main>
+		<!-- 게임 정보 -->
+		<section class="card game-head">
+			<div class="report-head">
+				<h2 th:text="${g.name}">게임 이름</h2>
+				<div class="game-links">
+					<a th:href="@{/search(q=${g.name})}" class="btn-outline">비슷한 게임 시장 분석</a>
+					<a th:href="${g.storeUrl()}" target="_blank" rel="noopener" class="btn-outline">Steam 상점에서 보기</a>
+				</div>
+			</div>
+			<!-- Steam에 한국어 설명이 있으면 한국어, 없으면 영어 원문 -->
+			<p class="game-desc" th:if="${detail.description != null}"><span th:text="${detail.description}">설명</span>
+				<small class="desc-lang" th:unless="${detail.descriptionKorean}">(영어 원문)</small></p>
+			<div class="matched" th:unless="${detail.tags.isEmpty()}">
+				<span class="label">대표 태그</span>
+				<span th:each="t : ${detail.tags}" class="badge" th:text="${@fmt.tag(t)}">태그</span>
+			</div>
+		</section>
+
+		<!-- 핵심 지표 -->
+		<div class="stat-row cards">
+			<div class="stat"><span>출시</span><b th:text="${g.releaseDate} != null ? ${#temporals.format(g.releaseDate, 'yyyy-MM-dd')} : '-'">2020-01-01</b>
+				<small th:text="${g.developer} ?: '개발사 정보 없음'">개발사</small></div>
+			<div class="stat"><span>가격 (정가)</span><b th:text="${@fmt.price(g.priceCents)}">$0</b>
+				<small>Steam 미국 기준</small></div>
+			<div class="stat"><span>추정 보유자</span><b th:text="${@fmt.korean(g.ownersMin)} + ' ~ ' + ${@fmt.korean(g.ownersMax)}">0</b>
+				<small>SteamSpy 추정 범위</small></div>
+			<div class="stat"><span>Steam 긍정률</span><b th:text="${@fmt.percent(g.positiveRate())}">0%</b>
+				<small th:text="'전체 리뷰 ' + ${@fmt.korean(g.positive + g.negative)} + '개 기준'">리뷰 수</small></div>
+			<div class="stat"><span>현재 동시접속자</span>
+				<b th:text="${g.currentPlayers() != null} ? ${@fmt.korean(g.currentPlayers())} + '명' : '-'">0</b>
+				<small th:text="${g.currentPlayers() != null} ? '최근 수집 시점' : '데이터 없음'">시점</small></div>
+		</div>
+
+		<!-- 이 게임 리뷰 분석 (검색 화면과 같은 조각) -->
+		<section th:replace="~{fragments/needs :: section(${needs}, '이 게임 리뷰')}"></section>
+
+		<p class="data-note">
+			리뷰 분석은 이 게임의 Steam 영어 리뷰 중 "도움이 됨" 순 추천 50개, 비추천 50개를 같은 수로 받아 분석한 것이라,
+			게임 전체의 평가 비율은 위의 Steam 긍정률을 보세요. 보유자 수는 판매량이 아니라 SteamSpy 추정 범위입니다.
+		</p>
+	</main>
+
+	<script th:replace="~{fragments/needs :: script}"></script>
+</body>
+</html>
